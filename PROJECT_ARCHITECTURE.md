@@ -82,7 +82,7 @@ npm install
 ```bash
 npm run dev
 ```
-The app will run at `http://localhost:5173`
+The app will run at `https://rivergreenbackend.onrender.com:5173`
 
 ### Build for Production
 ```bash

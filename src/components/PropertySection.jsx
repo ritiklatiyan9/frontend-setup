@@ -1,5 +1,5 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import React from 'react';
+import { motion } from 'framer-motion';
 import { MapPin, ArrowRight, Compass } from 'lucide-react';
 import leftTree from '../assets/lefttree.png';
 import rightTree from '../assets/righttree.png';
@@ -83,23 +83,25 @@ const PropertyCard = ({ prop, idx }) => {
 };
 
 const HorizontalScrollSection = () => {
-    const targetRef = useRef(null);
-
-    const { scrollYProgress } = useScroll({
-        target: targetRef,
-    });
-
-    const x = useTransform(scrollYProgress, [0, 1], ["0%", "-75%"]);
+    const scrollingProperties = [...properties, ...properties];
 
     return (
-        <section ref={targetRef} className="relative h-[400vh] bg-white">
-            <div className="sticky top-0 h-screen flex items-center overflow-hidden">
+        <section className="relative bg-white overflow-hidden py-10 sm:py-14 md:py-16">
+            <div className="flex items-center overflow-hidden">
                 <motion.div
-                    style={{ x }}
+                    animate={{ x: ['0%', '-50%'] }}
+                    transition={{
+                        x: {
+                            duration: 35,
+                            repeat: Infinity,
+                            repeatType: 'loop',
+                            ease: 'linear',
+                        },
+                    }}
                     className="flex gap-10 pl-[10vw] will-change-transform transform-gpu"
                 >
-                    {properties.map((prop, idx) => (
-                        <PropertyCard key={prop.id} prop={prop} idx={idx} />
+                    {scrollingProperties.map((prop, idx) => (
+                        <PropertyCard key={`${prop.id}-${idx}`} prop={prop} idx={idx % properties.length} />
                     ))}
                 </motion.div>
             </div>

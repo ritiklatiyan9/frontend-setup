@@ -1,0 +1,766 @@
+1    | opens: 0   | closes: 0   | diff: 0 | import React, { useEffect, useRef, useSt
+2    | opens: 0   | closes: 0   | diff: 0 | import { createPortal } from 'react-dom'
+3    | opens: 0   | closes: 0   | diff: 0 | 
+4    | opens: 0   | closes: 0   | diff: 0 | const PLOT_BOOKINGS_KEY = 'river-green-p
+5    | opens: 0   | closes: 0   | diff: 0 | 
+6    | opens: 0   | closes: 0   | diff: 0 | const PLOT_LABEL_PATTERN = /^(?:[A-Z]{1,
+7    | opens: 0   | closes: 0   | diff: 0 | 
+8    | opens: 0   | closes: 0   | diff: 0 | const RiverGreenMap = () => {
+9    | opens: 0   | closes: 0   | diff: 0 |   const mapRef = useRef(null);
+10   | opens: 0   | closes: 0   | diff: 0 |   const [bookings, setBookings] = useSta
+11   | opens: 0   | closes: 0   | diff: 0 |   const [selectedPlot, setSelectedPlot] 
+12   | opens: 0   | closes: 0   | diff: 0 |   const [formData, setFormData] = useSta
+13   | opens: 0   | closes: 0   | diff: 0 | 
+14   | opens: 0   | closes: 0   | diff: 0 |   useEffect(() => {
+15   | opens: 0   | closes: 0   | diff: 0 |     try {
+16   | opens: 0   | closes: 0   | diff: 0 |       const raw = window.localStorage.ge
+17   | opens: 0   | closes: 0   | diff: 0 |       if (!raw) {
+18   | opens: 0   | closes: 0   | diff: 0 |         return;
+19   | opens: 0   | closes: 0   | diff: 0 |       }
+20   | opens: 0   | closes: 0   | diff: 0 | 
+21   | opens: 0   | closes: 0   | diff: 0 |       const parsed = JSON.parse(raw);
+22   | opens: 0   | closes: 0   | diff: 0 |       if (parsed && typeof parsed === 'o
+23   | opens: 0   | closes: 0   | diff: 0 |         setBookings(parsed);
+24   | opens: 0   | closes: 0   | diff: 0 |       }
+25   | opens: 0   | closes: 0   | diff: 0 |     } catch (error) {
+26   | opens: 0   | closes: 0   | diff: 0 |       console.error('Failed to load plot
+27   | opens: 0   | closes: 0   | diff: 0 |     }
+28   | opens: 0   | closes: 0   | diff: 0 |   }, []);
+29   | opens: 0   | closes: 0   | diff: 0 | 
+30   | opens: 0   | closes: 0   | diff: 0 |   useEffect(() => {
+31   | opens: 0   | closes: 0   | diff: 0 |     window.localStorage.setItem(PLOT_BOO
+32   | opens: 0   | closes: 0   | diff: 0 |   }, [bookings]);
+33   | opens: 0   | closes: 0   | diff: 0 | 
+34   | opens: 0   | closes: 0   | diff: 0 |   useEffect(() => {
+35   | opens: 0   | closes: 0   | diff: 0 |     const root = mapRef.current;
+36   | opens: 0   | closes: 0   | diff: 0 |     if (!root) {
+37   | opens: 0   | closes: 0   | diff: 0 |       return;
+38   | opens: 0   | closes: 0   | diff: 0 |     }
+39   | opens: 0   | closes: 0   | diff: 0 | 
+40   | opens: 0   | closes: 0   | diff: 0 |     const cells = root.querySelectorAll(
+41   | opens: 0   | closes: 0   | diff: 0 | 
+42   | opens: 0   | closes: 0   | diff: 0 |     cells.forEach((cell) => {
+43   | opens: 0   | closes: 0   | diff: 0 |       const directSpans = Array.from(cel
+44   | opens: 0   | closes: 0   | diff: 0 |       if (directSpans.length === 0) {
+45   | opens: 0   | closes: 0   | diff: 0 |         return;
+46   | opens: 0   | closes: 0   | diff: 0 |       }
+47   | opens: 0   | closes: 0   | diff: 0 | 
+48   | opens: 0   | closes: 0   | diff: 0 |       const label = directSpans[0].textC
+49   | opens: 0   | closes: 0   | diff: 0 |       const normalized = label.toUpperCa
+50   | opens: 0   | closes: 0   | diff: 0 | 
+51   | opens: 0   | closes: 0   | diff: 0 |       if (!PLOT_LABEL_PATTERN.test(norma
+52   | opens: 0   | closes: 0   | diff: 0 |         return;
+53   | opens: 0   | closes: 0   | diff: 0 |       }
+54   | opens: 0   | closes: 0   | diff: 0 | 
+55   | opens: 0   | closes: 0   | diff: 0 |       cell.dataset.plotId = label;
+56   | opens: 0   | closes: 0   | diff: 0 |       cell.setAttribute('role', 'button'
+57   | opens: 0   | closes: 0   | diff: 0 |       cell.setAttribute('tabindex', '0')
+58   | opens: 0   | closes: 0   | diff: 0 | 
+59   | opens: 0   | closes: 0   | diff: 0 |       const isBooked = Boolean(bookings[
+60   | opens: 0   | closes: 0   | diff: 0 |       cell.setAttribute('title', `${labe
+61   | opens: 0   | closes: 0   | diff: 0 |       cell.style.cursor = 'pointer';
+62   | opens: 0   | closes: 0   | diff: 0 |       cell.style.transition = 'transform
+63   | opens: 0   | closes: 0   | diff: 0 |       cell.style.boxShadow = 'none';
+64   | opens: 0   | closes: 0   | diff: 0 |       cell.style.backgroundColor = '#2ca
+65   | opens: 0   | closes: 0   | diff: 0 |       cell.style.borderColor = '#111111'
+66   | opens: 0   | closes: 0   | diff: 0 |       cell.style.outline = 'none';
+67   | opens: 0   | closes: 0   | diff: 0 | 
+68   | opens: 0   | closes: 0   | diff: 0 |       const measureTag = cell.querySelec
+69   | opens: 0   | closes: 0   | diff: 0 |       if (measureTag) {
+70   | opens: 0   | closes: 0   | diff: 0 |         measureTag.style.color = '#d8f5d
+71   | opens: 0   | closes: 0   | diff: 0 |       }
+72   | opens: 0   | closes: 0   | diff: 0 | 
+73   | opens: 0   | closes: 0   | diff: 0 |       const titleTag = directSpans[0];
+74   | opens: 0   | closes: 0   | diff: 0 |       if (titleTag) {
+75   | opens: 0   | closes: 0   | diff: 0 |         titleTag.style.color = '#f5fff8'
+76   | opens: 0   | closes: 0   | diff: 0 |       }
+77   | opens: 0   | closes: 0   | diff: 0 | 
+78   | opens: 0   | closes: 0   | diff: 0 |       if (isBooked) {
+79   | opens: 0   | closes: 0   | diff: 0 |         cell.style.backgroundColor = '#2
+80   | opens: 0   | closes: 0   | diff: 0 |       }
+81   | opens: 0   | closes: 0   | diff: 0 |     });
+82   | opens: 0   | closes: 0   | diff: 0 |   }, [bookings]);
+83   | opens: 0   | closes: 0   | diff: 0 | 
+84   | opens: 0   | closes: 0   | diff: 0 |   const handleMapPlotOpen = (plotId) => 
+85   | opens: 0   | closes: 0   | diff: 0 |     if (!plotId) {
+86   | opens: 0   | closes: 0   | diff: 0 |       return;
+87   | opens: 0   | closes: 0   | diff: 0 |     }
+88   | opens: 0   | closes: 0   | diff: 0 |     setSelectedPlot({ id: plotId });
+89   | opens: 0   | closes: 0   | diff: 0 |   };
+90   | opens: 0   | closes: 0   | diff: 0 | 
+91   | opens: 0   | closes: 0   | diff: 0 |   const handleMapClick = (event) => {
+92   | opens: 0   | closes: 0   | diff: 0 |     const plotCell = event.target.closes
+93   | opens: 0   | closes: 0   | diff: 0 |     if (!plotCell || !mapRef.current?.co
+94   | opens: 0   | closes: 0   | diff: 0 |       return;
+95   | opens: 0   | closes: 0   | diff: 0 |     }
+96   | opens: 0   | closes: 0   | diff: 0 | 
+97   | opens: 0   | closes: 0   | diff: 0 |     handleMapPlotOpen(plotCell.dataset.p
+98   | opens: 0   | closes: 0   | diff: 0 |   };
+99   | opens: 0   | closes: 0   | diff: 0 | 
+100  | opens: 0   | closes: 0   | diff: 0 |   const handleMapKeyDown = (event) => {
+101  | opens: 0   | closes: 0   | diff: 0 |     if (event.key !== 'Enter' && event.k
+102  | opens: 0   | closes: 0   | diff: 0 |       return;
+103  | opens: 0   | closes: 0   | diff: 0 |     }
+104  | opens: 0   | closes: 0   | diff: 0 | 
+105  | opens: 0   | closes: 0   | diff: 0 |     const plotCell = event.target.closes
+106  | opens: 0   | closes: 0   | diff: 0 |     if (!plotCell || !mapRef.current?.co
+107  | opens: 0   | closes: 0   | diff: 0 |       return;
+108  | opens: 0   | closes: 0   | diff: 0 |     }
+109  | opens: 0   | closes: 0   | diff: 0 | 
+110  | opens: 0   | closes: 0   | diff: 0 |     event.preventDefault();
+111  | opens: 0   | closes: 0   | diff: 0 |     handleMapPlotOpen(plotCell.dataset.p
+112  | opens: 0   | closes: 0   | diff: 0 |   };
+113  | opens: 0   | closes: 0   | diff: 0 | 
+114  | opens: 0   | closes: 0   | diff: 0 |   const handleBookSubmit = (event) => {
+115  | opens: 0   | closes: 0   | diff: 0 |     event.preventDefault();
+116  | opens: 0   | closes: 0   | diff: 0 |     if (!selectedPlot || bookings[select
+117  | opens: 0   | closes: 0   | diff: 0 |       return;
+118  | opens: 0   | closes: 0   | diff: 0 |     }
+119  | opens: 0   | closes: 0   | diff: 0 | 
+120  | opens: 0   | closes: 0   | diff: 0 |     const payload = {
+121  | opens: 0   | closes: 0   | diff: 0 |       ...formData,
+122  | opens: 0   | closes: 0   | diff: 0 |       bookedAt: new Date().toISOString()
+123  | opens: 0   | closes: 0   | diff: 0 |     };
+124  | opens: 0   | closes: 0   | diff: 0 | 
+125  | opens: 0   | closes: 0   | diff: 0 |     setBookings((prev) => ({ ...prev, [s
+126  | opens: 0   | closes: 0   | diff: 0 |     setFormData({ name: '', phone: '', e
+127  | opens: 0   | closes: 0   | diff: 0 |     setSelectedPlot(null);
+128  | opens: 0   | closes: 0   | diff: 0 |   };
+129  | opens: 0   | closes: 0   | diff: 0 | 
+130  | opens: 0   | closes: 0   | diff: 0 |   return (
+131  | opens: 0   | closes: 0   | diff: 0 |     <>
+132  | opens: 0   | closes: 0   | diff: 0 |       <div
+133  | opens: 0   | closes: 0   | diff: 0 |         ref={mapRef}
+134  | opens: 0   | closes: 0   | diff: 0 |         onClick={handleMapClick}
+135  | opens: 0   | closes: 0   | diff: 0 |         onKeyDown={handleMapKeyDown}
+136  | opens: 0   | closes: 0   | diff: 0 |         className="relative overflow-hid
+137  | opens: 0   | closes: 0   | diff: 0 |         style={{
+138  | opens: 0   | closes: 0   | diff: 0 |           width: '1460px',
+139  | opens: 0   | closes: 0   | diff: 0 |           height: '1370px',
+140  | opens: 0   | closes: 0   | diff: 0 |           backgroundColor: '#E8E4D9',
+141  | opens: 0   | closes: 0   | diff: 0 |           margin: '0 auto',
+142  | opens: 0   | closes: 0   | diff: 0 |         }}
+143  | opens: 0   | closes: 0   | diff: 0 |       >
+144  | opens: 1   | closes: 0   | diff: 1 |         <div className="absolute inset-0
+145  | opens: 1   | closes: 0   | diff: 1 |           {/* SVG on TOP (z-50) to perfe
+146  | opens: 1   | closes: 0   | diff: 1 |           <svg className="absolute inset
+147  | opens: 1   | closes: 0   | diff: 1 |             <path d="M 37.5 38 L 1393 -2
+148  | opens: 1   | closes: 0   | diff: 1 |           </svg>
+149  | opens: 1   | closes: 0   | diff: 1 | 
+150  | opens: 1   | closes: 0   | diff: 1 |           {/* PERIMETER TREES */}
+151  | opens: 2   | closes: 0   | diff: 2 |           <div className="absolute inset
+152  | opens: 2   | closes: 0   | diff: 2 |             {Array.from({ length: 23 }).
+153  | opens: 2   | closes: 0   | diff: 2 |               <span
+154  | opens: 2   | closes: 0   | diff: 2 |                 key={`top-tree-${i}`}
+155  | opens: 2   | closes: 0   | diff: 2 |                 aria-hidden="true"
+156  | opens: 2   | closes: 0   | diff: 2 |                 className="absolute sele
+157  | opens: 2   | closes: 0   | diff: 2 |                 style={{ left: `${25 + i
+158  | opens: 2   | closes: 0   | diff: 2 |               >
+159  | opens: 2   | closes: 0   | diff: 2 |                 🌳
+160  | opens: 2   | closes: 0   | diff: 2 |               </span>
+161  | opens: 2   | closes: 0   | diff: 2 |             ))}
+162  | opens: 2   | closes: 0   | diff: 2 |             {Array.from({ length: 20 }).
+163  | opens: 2   | closes: 0   | diff: 2 |               <span
+164  | opens: 2   | closes: 0   | diff: 2 |                 key={`left-tree-${i}`}
+165  | opens: 2   | closes: 0   | diff: 2 |                 aria-hidden="true"
+166  | opens: 2   | closes: 0   | diff: 2 |                 className="absolute sele
+167  | opens: 2   | closes: 0   | diff: 2 |                 style={{ left: '-10px', 
+168  | opens: 2   | closes: 0   | diff: 2 |               >
+169  | opens: 2   | closes: 0   | diff: 2 |                 🌲
+170  | opens: 2   | closes: 0   | diff: 2 |               </span>
+171  | opens: 2   | closes: 0   | diff: 2 |             ))}
+172  | opens: 2   | closes: 0   | diff: 2 |             {Array.from({ length: 21 }).
+173  | opens: 2   | closes: 0   | diff: 2 |               const topY = 60 + i * 58;
+174  | opens: 2   | closes: 0   | diff: 2 |               const leftX = 1393 - (topY
+175  | opens: 2   | closes: 0   | diff: 2 |               return (
+176  | opens: 2   | closes: 0   | diff: 2 |                 <span
+177  | opens: 2   | closes: 0   | diff: 2 |                   key={`right-tree-${i}`
+178  | opens: 2   | closes: 0   | diff: 2 |                   aria-hidden="true"
+179  | opens: 2   | closes: 0   | diff: 2 |                   className="absolute se
+180  | opens: 2   | closes: 0   | diff: 2 |                   style={{ left: `${left
+181  | opens: 2   | closes: 0   | diff: 2 |                 >
+182  | opens: 2   | closes: 0   | diff: 2 |                   🌳
+183  | opens: 2   | closes: 0   | diff: 2 |                 </span>
+184  | opens: 2   | closes: 0   | diff: 2 |               );
+185  | opens: 2   | closes: 0   | diff: 2 |             })}
+186  | opens: 2   | closes: 0   | diff: 2 |             {/* BOTTOM TREES ALONG PROPE
+187  | opens: 2   | closes: 0   | diff: 2 |             {Array.from({ length: 18 }).
+188  | opens: 2   | closes: 0   | diff: 2 |               <span
+189  | opens: 2   | closes: 0   | diff: 2 |                 key={`bottom-tree-${i}`}
+190  | opens: 2   | closes: 0   | diff: 2 |                 aria-hidden="true"
+191  | opens: 2   | closes: 0   | diff: 2 |                 className="absolute sele
+192  | opens: 2   | closes: 0   | diff: 2 |                 style={{ left: `${40 + i
+193  | opens: 2   | closes: 0   | diff: 2 |               >
+194  | opens: 2   | closes: 0   | diff: 2 |                 🌲
+195  | opens: 2   | closes: 0   | diff: 2 |               </span>
+196  | opens: 2   | closes: 0   | diff: 2 |             ))}
+197  | opens: 2   | closes: 1   | diff: 1 |           </div>
+198  | opens: 2   | closes: 1   | diff: 1 | 
+199  | opens: 2   | closes: 1   | diff: 1 |           {/* ================= CENTRAL 
+200  | opens: 2   | closes: 1   | diff: 1 |           {/* 40' Vertical Road. 
+201  | opens: 2   | closes: 1   | diff: 1 |               Changed z-index to 30 so i
+202  | opens: 3   | closes: 1   | diff: 2 |           <div className="absolute bg-[#
+203  | opens: 4   | closes: 1   | diff: 3 |             <div className="absolute ins
+204  | opens: 4   | closes: 1   | diff: 3 |               {Array.from({ length: 45 }
+205  | opens: 5   | closes: 1   | diff: 4 |                 <div key={`tree-${i}`} c
+206  | opens: 5   | closes: 1   | diff: 4 |                   <span className="text-
+207  | opens: 5   | closes: 2   | diff: 3 |                 </div>
+208  | opens: 5   | closes: 2   | diff: 3 |               ))}
+209  | opens: 5   | closes: 3   | diff: 2 |             </div>
+210  | opens: 6   | closes: 3   | diff: 3 |             <div className="absolute" st
+211  | opens: 6   | closes: 3   | diff: 3 |               <span className="text-whit
+212  | opens: 6   | closes: 3   | diff: 3 |                 ROAD 40'-0" WD
+213  | opens: 6   | closes: 3   | diff: 3 |               </span>
+214  | opens: 6   | closes: 4   | diff: 2 |             </div>
+215  | opens: 7   | closes: 4   | diff: 3 |             <div className="absolute" st
+216  | opens: 7   | closes: 4   | diff: 3 |               <span className="text-whit
+217  | opens: 7   | closes: 4   | diff: 3 |                 ROAD 40'-0" WD
+218  | opens: 7   | closes: 4   | diff: 3 |               </span>
+219  | opens: 7   | closes: 5   | diff: 2 |             </div>
+220  | opens: 8   | closes: 5   | diff: 3 |             <div className="absolute" st
+221  | opens: 8   | closes: 5   | diff: 3 |               <span className="text-whit
+222  | opens: 8   | closes: 5   | diff: 3 |                 ROAD 40'-0" WD
+223  | opens: 8   | closes: 5   | diff: 3 |               </span>
+224  | opens: 8   | closes: 6   | diff: 2 |             </div>
+225  | opens: 8   | closes: 7   | diff: 1 |           </div>
+226  | opens: 8   | closes: 7   | diff: 1 | 
+227  | opens: 8   | closes: 7   | diff: 1 |           {/* Roundabout - Anchored accu
+228  | opens: 9   | closes: 7   | diff: 2 |           <div className="absolute z-40 
+229  | opens: 9   | closes: 7   | diff: 2 |             
+230  | opens: 9   | closes: 7   | diff: 2 |             {/* Main Circular Road (Seam
+231  | opens: 10  | closes: 7   | diff: 3 |             <div className="absolute ins
+232  | opens: 10  | closes: 7   | diff: 3 |               {/* Inner road dashed cros
+233  | opens: 10  | closes: 7   | diff: 3 |               <div className="absolute w
+234  | opens: 10  | closes: 7   | diff: 3 |               <div className="absolute h
+235  | opens: 10  | closes: 8   | diff: 2 |             </div>
+236  | opens: 10  | closes: 8   | diff: 2 | 
+237  | opens: 10  | closes: 8   | diff: 2 |             {/* Central Island Backgroun
+238  | opens: 11  | closes: 8   | diff: 3 |             <div className="rounded-full
+239  | opens: 11  | closes: 8   | diff: 3 |               
+240  | opens: 11  | closes: 8   | diff: 3 |               {/* Decorative grass textu
+241  | opens: 11  | closes: 8   | diff: 3 |               <div className="absolute i
+242  | opens: 11  | closes: 8   | diff: 3 | 
+243  | opens: 11  | closes: 8   | diff: 3 |               {/* Interlocking green dec
+244  | opens: 12  | closes: 8   | diff: 4 |               <div className="absolute i
+245  | opens: 12  | closes: 8   | diff: 4 |                 {Array.from({ length: 12
+246  | opens: 12  | closes: 8   | diff: 4 |                   <div key={`ring-${i}`}
+247  | opens: 12  | closes: 8   | diff: 4 |                 ))}
+248  | opens: 12  | closes: 9   | diff: 3 |               </div>
+249  | opens: 13  | closes: 9   | diff: 4 |                 <div className="w-[14px]
+250  | opens: 13  | closes: 9   | diff: 4 |                     <div className="abso
+251  | opens: 13  | closes: 10  | diff: 3 |                 </div>
+252  | opens: 13  | closes: 11  | diff: 2 |               </div>
+253  | opens: 13  | closes: 12  | diff: 1 |             </div>
+254  | opens: 13  | closes: 12  | diff: 1 | 
+255  | opens: 13  | closes: 13  | diff: 0 |           </div>
+256  | opens: 13  | closes: 13  | diff: 0 | 
+257  | opens: 13  | closes: 13  | diff: 0 | 
+258  | opens: 13  | closes: 13  | diff: 0 |           {/* ================= LEFT SID
+259  | opens: 14  | closes: 13  | diff: 1 |           <div className="absolute flex 
+260  | opens: 14  | closes: 13  | diff: 1 |             
+261  | opens: 14  | closes: 13  | diff: 1 |             {/* L1: Cream Row */}
+262  | opens: 15  | closes: 13  | diff: 2 |             <div className="grid w-full 
+263  | opens: 15  | closes: 13  | diff: 2 |               {['17','18','19','20','21'
+264  | opens: 16  | closes: 13  | diff: 3 |                 <div key={`l1-${i}`} cla
+265  | opens: 16  | closes: 13  | diff: 3 |                   <span className="-rota
+266  | opens: 16  | closes: 13  | diff: 3 |                   <span className="absol
+267  | opens: 16  | closes: 14  | diff: 2 |                 </div>
+268  | opens: 16  | closes: 14  | diff: 2 |               ))}
+269  | opens: 17  | closes: 14  | diff: 3 |               <div className="relative f
+270  | opens: 17  | closes: 14  | diff: 3 |                 <span className="text-[1
+271  | opens: 17  | closes: 14  | diff: 3 |                 <span className="absolut
+272  | opens: 17  | closes: 15  | diff: 2 |               </div>
+273  | opens: 17  | closes: 16  | diff: 1 |             </div>
+274  | opens: 17  | closes: 16  | diff: 1 | 
+275  | opens: 17  | closes: 16  | diff: 1 |             {/* L Road 1: 25' (H: 25px) 
+276  | opens: 18  | closes: 16  | diff: 2 |             <div className="w-full bg-[#
+277  | opens: 18  | closes: 16  | diff: 2 |               <div className="absolute l
+278  | opens: 18  | closes: 16  | diff: 2 |               <span className="relative 
+279  | opens: 18  | closes: 17  | diff: 1 |             </div>
+280  | opens: 18  | closes: 17  | diff: 1 | 
+281  | opens: 18  | closes: 17  | diff: 1 |             {/* L2: Cream Row (H: 80px) 
+282  | opens: 19  | closes: 17  | diff: 2 |             <div className="grid w-full 
+283  | opens: 19  | closes: 17  | diff: 2 |               {['3','4','1','5','5','6',
+284  | opens: 20  | closes: 17  | diff: 3 |                 <div key={`l2-${i}`} cla
+285  | opens: 20  | closes: 17  | diff: 3 |                   <span className="-rota
+286  | opens: 20  | closes: 17  | diff: 3 |                   <span className="absol
+287  | opens: 20  | closes: 18  | diff: 2 |                 </div>
+288  | opens: 20  | closes: 18  | diff: 2 |               ))}
+289  | opens: 21  | closes: 18  | diff: 3 |               <div className="relative f
+290  | opens: 21  | closes: 18  | diff: 3 |                 <span className="text-[1
+291  | opens: 21  | closes: 18  | diff: 3 |                 <span className="absolut
+292  | opens: 21  | closes: 19  | diff: 2 |               </div>
+293  | opens: 21  | closes: 20  | diff: 1 |             </div>
+294  | opens: 21  | closes: 20  | diff: 1 | 
+295  | opens: 21  | closes: 20  | diff: 1 |             {/* L3: Blue Row 1 (H: 85px)
+296  | opens: 22  | closes: 20  | diff: 2 |             <div className="grid w-full 
+297  | opens: 22  | closes: 20  | diff: 2 |               {['B-55','B-57','B-57','B-
+298  | opens: 23  | closes: 20  | diff: 3 |                 <div key={`l3-${i}`} cla
+299  | opens: 23  | closes: 20  | diff: 3 |                   <span className="text-
+300  | opens: 23  | closes: 20  | diff: 3 |                   <span className="absol
+301  | opens: 23  | closes: 21  | diff: 2 |                 </div>
+302  | opens: 23  | closes: 21  | diff: 2 |               ))}
+303  | opens: 24  | closes: 21  | diff: 3 |               <div className="relative f
+304  | opens: 24  | closes: 21  | diff: 3 |                 <span className="text-[1
+305  | opens: 24  | closes: 21  | diff: 3 |                 <span className="absolut
+306  | opens: 24  | closes: 22  | diff: 2 |               </div>
+307  | opens: 24  | closes: 23  | diff: 1 |             </div>
+308  | opens: 24  | closes: 23  | diff: 1 | 
+309  | opens: 24  | closes: 23  | diff: 1 |             {/* L Road 2: 25' (H: 25px) 
+310  | opens: 25  | closes: 23  | diff: 2 |             <div className="w-full bg-[#
+311  | opens: 25  | closes: 23  | diff: 2 |               <div className="absolute l
+312  | opens: 25  | closes: 23  | diff: 2 |               <span className="relative 
+313  | opens: 25  | closes: 24  | diff: 1 |             </div>
+314  | opens: 25  | closes: 24  | diff: 1 | 
+315  | opens: 25  | closes: 24  | diff: 1 |             {/* L4: Blue Row 2 (H: 85px)
+316  | opens: 26  | closes: 24  | diff: 2 |             <div className="grid w-full 
+317  | opens: 26  | closes: 24  | diff: 2 |               {['B-59','B-92','B-32','B-
+318  | opens: 27  | closes: 24  | diff: 3 |                 <div key={`l4-${i}`} cla
+319  | opens: 27  | closes: 24  | diff: 3 |                   <span className="text-
+320  | opens: 27  | closes: 24  | diff: 3 |                   <span className="absol
+321  | opens: 27  | closes: 25  | diff: 2 |                 </div>
+322  | opens: 27  | closes: 25  | diff: 2 |               ))}
+323  | opens: 28  | closes: 25  | diff: 3 |               <div className="relative f
+324  | opens: 28  | closes: 25  | diff: 3 |                 <span className="text-[1
+325  | opens: 28  | closes: 25  | diff: 3 |                 <span className="absolut
+326  | opens: 28  | closes: 26  | diff: 2 |               </div>
+327  | opens: 28  | closes: 27  | diff: 1 |             </div>
+328  | opens: 28  | closes: 27  | diff: 1 | 
+329  | opens: 28  | closes: 27  | diff: 1 |             {/* L5: Blue Row 3 +  (H: 85
+330  | opens: 29  | closes: 27  | diff: 2 |             <div className="grid w-full 
+331  | opens: 29  | closes: 27  | diff: 2 |               {['B-54','B-07','B-11','B-
+332  | opens: 30  | closes: 27  | diff: 3 |                 <div key={`l5-${i}`} cla
+333  | opens: 30  | closes: 27  | diff: 3 |                   <span className="text-
+334  | opens: 30  | closes: 27  | diff: 3 |                   <span className="absol
+335  | opens: 30  | closes: 28  | diff: 2 |                 </div>
+336  | opens: 30  | closes: 28  | diff: 2 |               ))}
+337  | opens: 31  | closes: 28  | diff: 3 |               <div className="bg-[#7BBA4
+338  | opens: 31  | closes: 28  | diff: 3 |                  <div className="absolut
+339  | opens: 31  | closes: 28  | diff: 3 |                  <span className="text-[
+340  | opens: 31  | closes: 29  | diff: 2 |               </div>
+341  | opens: 31  | closes: 30  | diff: 1 |             </div>
+342  | opens: 31  | closes: 30  | diff: 1 | 
+343  | opens: 31  | closes: 30  | diff: 1 |             {/* L Road 3 (Roundabout Roa
+344  | opens: 32  | closes: 30  | diff: 2 |             <div className="w-full bg-[#
+345  | opens: 32  | closes: 30  | diff: 2 |               <div className="absolute l
+346  | opens: 32  | closes: 30  | diff: 2 |               <span className="relative 
+347  | opens: 32  | closes: 31  | diff: 1 |             </div>
+348  | opens: 32  | closes: 31  | diff: 1 | 
+349  | opens: 32  | closes: 31  | diff: 1 |             {/* L6: Blue Row 4 +  (H: 85
+350  | opens: 33  | closes: 31  | diff: 2 |             <div className="grid w-full 
+351  | opens: 33  | closes: 31  | diff: 2 |               {['B-17','B-37','B-33','B-
+352  | opens: 34  | closes: 31  | diff: 3 |                 <div key={`l6-${i}`} cla
+353  | opens: 34  | closes: 31  | diff: 3 |                   <span className="text-
+354  | opens: 34  | closes: 31  | diff: 3 |                   <span className="absol
+355  | opens: 34  | closes: 32  | diff: 2 |                 </div>
+356  | opens: 34  | closes: 32  | diff: 2 |               ))}
+357  | opens: 35  | closes: 32  | diff: 3 |                <div className="bg-[#7BBA
+358  | opens: 35  | closes: 32  | diff: 3 |                  <div className="absolut
+359  | opens: 35  | closes: 32  | diff: 3 |                  <span className="text-[
+360  | opens: 35  | closes: 33  | diff: 2 |               </div>
+361  | opens: 35  | closes: 34  | diff: 1 |             </div>
+362  | opens: 35  | closes: 34  | diff: 1 | 
+363  | opens: 35  | closes: 34  | diff: 1 |             {/* L7: Blue Row 5 (H: 85px)
+364  | opens: 36  | closes: 34  | diff: 2 |             <div className="grid w-full 
+365  | opens: 36  | closes: 34  | diff: 2 |               {['B-21','B-27','B-27','B-
+366  | opens: 37  | closes: 34  | diff: 3 |                 <div key={`l7-${i}`} cla
+367  | opens: 37  | closes: 34  | diff: 3 |                   <span className="text-
+368  | opens: 37  | closes: 34  | diff: 3 |                   <span className="absol
+369  | opens: 37  | closes: 35  | diff: 2 |                 </div>
+370  | opens: 37  | closes: 35  | diff: 2 |               ))}
+371  | opens: 38  | closes: 35  | diff: 3 |               <div className="relative f
+372  | opens: 38  | closes: 35  | diff: 3 |                 <span className="text-[1
+373  | opens: 38  | closes: 35  | diff: 3 |                 <span className="absolut
+374  | opens: 38  | closes: 36  | diff: 2 |               </div>
+375  | opens: 38  | closes: 37  | diff: 1 |             </div>
+376  | opens: 38  | closes: 37  | diff: 1 | 
+377  | opens: 38  | closes: 37  | diff: 1 |             {/* L Road 4: 35' (H: 35px) 
+378  | opens: 39  | closes: 37  | diff: 2 |             <div className="w-full bg-[#
+379  | opens: 39  | closes: 37  | diff: 2 |               <div className="absolute l
+380  | opens: 39  | closes: 37  | diff: 2 |               <span className="relative 
+381  | opens: 39  | closes: 38  | diff: 1 |             </div>
+382  | opens: 39  | closes: 38  | diff: 1 | 
+383  | opens: 39  | closes: 38  | diff: 1 |             {/* L8: Blue Row 6 (H: 85px)
+384  | opens: 40  | closes: 38  | diff: 2 |             <div className="grid w-full 
+385  | opens: 40  | closes: 38  | diff: 2 |               {['B-14','B-22','B-22','B-
+386  | opens: 41  | closes: 38  | diff: 3 |                 <div key={`l8-${i}`} cla
+387  | opens: 41  | closes: 38  | diff: 3 |                   <span className="text-
+388  | opens: 41  | closes: 38  | diff: 3 |                   <span className="absol
+389  | opens: 41  | closes: 39  | diff: 2 |                 </div>
+390  | opens: 41  | closes: 39  | diff: 2 |               ))}
+391  | opens: 42  | closes: 39  | diff: 3 |               <div className="relative f
+392  | opens: 42  | closes: 39  | diff: 3 |                 <span className="text-[1
+393  | opens: 42  | closes: 39  | diff: 3 |                 <span className="absolut
+394  | opens: 42  | closes: 40  | diff: 2 |               </div>
+395  | opens: 42  | closes: 41  | diff: 1 |             </div>
+396  | opens: 42  | closes: 41  | diff: 1 | 
+397  | opens: 42  | closes: 41  | diff: 1 |             {/* L9: Blue Row 7 (H: 85px)
+398  | opens: 43  | closes: 41  | diff: 2 |             <div className="grid w-full 
+399  | opens: 43  | closes: 41  | diff: 2 |               {['B-9','B-15','B-11','B-1
+400  | opens: 44  | closes: 41  | diff: 3 |                 <div key={`l9-${i}`} cla
+401  | opens: 44  | closes: 41  | diff: 3 |                   <span className="text-
+402  | opens: 44  | closes: 41  | diff: 3 |                   <span className="absol
+403  | opens: 44  | closes: 42  | diff: 2 |                 </div>
+404  | opens: 44  | closes: 42  | diff: 2 |               ))}
+405  | opens: 45  | closes: 42  | diff: 3 |               <div className="relative f
+406  | opens: 45  | closes: 42  | diff: 3 |                 <span className="text-[1
+407  | opens: 45  | closes: 42  | diff: 3 |                 <span className="absolut
+408  | opens: 45  | closes: 43  | diff: 2 |               </div>
+409  | opens: 45  | closes: 44  | diff: 1 |             </div>
+410  | opens: 45  | closes: 44  | diff: 1 | 
+411  | opens: 45  | closes: 44  | diff: 1 |             {/* L Road 5: 25' (H: 25px) 
+412  | opens: 46  | closes: 44  | diff: 2 |             <div className="w-full bg-[#
+413  | opens: 46  | closes: 44  | diff: 2 |               <div className="absolute l
+414  | opens: 46  | closes: 44  | diff: 2 |               <span className="relative 
+415  | opens: 46  | closes: 45  | diff: 1 |             </div>
+416  | opens: 46  | closes: 45  | diff: 1 | 
+417  | opens: 46  | closes: 45  | diff: 1 |             {/* L10: Blue Row 8 (H: 85px
+418  | opens: 47  | closes: 45  | diff: 2 |             <div className="grid w-full 
+419  | opens: 47  | closes: 45  | diff: 2 |               {['B-17','B-55','B-31','B-
+420  | opens: 48  | closes: 45  | diff: 3 |                 <div key={`l10-${i}`} cl
+421  | opens: 48  | closes: 45  | diff: 3 |                   <span className="text-
+422  | opens: 48  | closes: 45  | diff: 3 |                   <span className="absol
+423  | opens: 48  | closes: 46  | diff: 2 |                 </div>
+424  | opens: 48  | closes: 46  | diff: 2 |               ))}
+425  | opens: 49  | closes: 46  | diff: 3 |               <div className="relative f
+426  | opens: 49  | closes: 46  | diff: 3 |                 <span className="text-[1
+427  | opens: 49  | closes: 46  | diff: 3 |                 <span className="absolut
+428  | opens: 49  | closes: 47  | diff: 2 |               </div>
+429  | opens: 49  | closes: 48  | diff: 1 |             </div>
+430  | opens: 49  | closes: 48  | diff: 1 | 
+431  | opens: 49  | closes: 48  | diff: 1 |             {/* L11: Pink Row + Left  (H
+432  | opens: 50  | closes: 48  | diff: 2 |             <div className="flex w-full 
+433  | opens: 51  | closes: 48  | diff: 3 |               <div className="bg-[#7BBA4
+434  | opens: 51  | closes: 48  | diff: 3 |                  <div className="absolut
+435  | opens: 51  | closes: 48  | diff: 3 |                  <span className="text-[
+436  | opens: 51  | closes: 49  | diff: 2 |               </div>
+437  | opens: 52  | closes: 49  | diff: 3 |               <div className="flex-1 gri
+438  | opens: 52  | closes: 49  | diff: 3 |                 {Array.from({length: 17}
+439  | opens: 53  | closes: 49  | diff: 4 |                   <div key={`l11-${i}`} 
+440  | opens: 53  | closes: 49  | diff: 4 |                     <span className="-ro
+441  | opens: 53  | closes: 50  | diff: 3 |                   </div>
+442  | opens: 53  | closes: 50  | diff: 3 |                 ))}
+443  | opens: 53  | closes: 51  | diff: 2 |               </div>
+444  | opens: 53  | closes: 52  | diff: 1 |             </div>
+445  | opens: 53  | closes: 52  | diff: 1 | 
+446  | opens: 53  | closes: 52  | diff: 1 |             {/* L Road 6: 25' (H: 25px) 
+447  | opens: 54  | closes: 52  | diff: 2 |             <div className="w-full bg-[#
+448  | opens: 54  | closes: 52  | diff: 2 |               <div className="absolute l
+449  | opens: 54  | closes: 52  | diff: 2 |               <span className="relative 
+450  | opens: 54  | closes: 53  | diff: 1 |             </div>
+451  | opens: 54  | closes: 53  | diff: 1 | 
+452  | opens: 54  | closes: 54  | diff: 0 |           </div>
+453  | opens: 54  | closes: 54  | diff: 0 | 
+454  | opens: 54  | closes: 54  | diff: 0 | 
+455  | opens: 54  | closes: 54  | diff: 0 |           {/* ================= RIGHT SI
+456  | opens: 54  | closes: 54  | diff: 0 |           <div
+457  | opens: 54  | closes: 54  | diff: 0 |             className="absolute z-20"
+458  | opens: 54  | closes: 54  | diff: 0 |             style={{
+459  | opens: 54  | closes: 54  | diff: 0 |               left: '690px',
+460  | opens: 54  | closes: 54  | diff: 0 |               top: '50px',
+461  | opens: 54  | closes: 54  | diff: 0 |               width: '730px',
+462  | opens: 54  | closes: 54  | diff: 0 |               height: '1165px',
+463  | opens: 54  | closes: 54  | diff: 0 |               clipPath: 'polygon(0px -10
+464  | opens: 54  | closes: 54  | diff: 0 |               WebkitClipPath: 'polygon(0
+465  | opens: 54  | closes: 54  | diff: 0 |             }}
+466  | opens: 54  | closes: 54  | diff: 0 |           >
+467  | opens: 55  | closes: 54  | diff: 1 |             <div className="flex flex-co
+468  | opens: 55  | closes: 54  | diff: 1 | 
+469  | opens: 55  | closes: 54  | diff: 1 |               {/* R1: Cream Row */}
+470  | opens: 56  | closes: 54  | diff: 2 |               <div className="grid w-ful
+471  | opens: 57  | closes: 54  | diff: 3 |                 <div className="border-l
+472  | opens: 57  | closes: 54  | diff: 3 |                   <span className="text-
+473  | opens: 57  | closes: 54  | diff: 3 |                   <span className="absol
+474  | opens: 57  | closes: 55  | diff: 2 |                 </div>
+475  | opens: 57  | closes: 55  | diff: 2 |                 {['3.3','3.11','3.3','3.
+476  | opens: 58  | closes: 55  | diff: 3 |                   <div key={`r1-${i}`} c
+477  | opens: 58  | closes: 55  | diff: 3 |                     <span className="-ro
+478  | opens: 58  | closes: 55  | diff: 3 |                     <span className="abs
+479  | opens: 58  | closes: 56  | diff: 2 |                   </div>
+480  | opens: 58  | closes: 56  | diff: 2 |                 ))}
+481  | opens: 59  | closes: 56  | diff: 3 |                 <div className="relative
+482  | opens: 59  | closes: 56  | diff: 3 |                   <span className="text-
+483  | opens: 59  | closes: 57  | diff: 2 |                 </div>
+484  | opens: 59  | closes: 58  | diff: 1 |               </div>
+485  | opens: 59  | closes: 58  | diff: 1 | 
+486  | opens: 59  | closes: 58  | diff: 1 |               {/* R Road 1: 25' */}
+487  | opens: 60  | closes: 58  | diff: 2 |               <div className="w-full bg-
+488  | opens: 60  | closes: 58  | diff: 2 |                 <span className="text-wh
+489  | opens: 60  | closes: 59  | diff: 1 |               </div>
+490  | opens: 60  | closes: 59  | diff: 1 | 
+491  | opens: 60  | closes: 59  | diff: 1 |               {/* R2: Cream Row (H: 80px
+492  | opens: 61  | closes: 59  | diff: 2 |               <div className="grid w-ful
+493  | opens: 62  | closes: 59  | diff: 3 |                 <div className="border-l
+494  | opens: 62  | closes: 59  | diff: 3 |                   <span className="text-
+495  | opens: 62  | closes: 59  | diff: 3 |                   <span className="absol
+496  | opens: 62  | closes: 60  | diff: 2 |                 </div>
+497  | opens: 62  | closes: 60  | diff: 2 |                 {['A-41','A-33','A-35','
+498  | opens: 63  | closes: 60  | diff: 3 |                   <div key={`r2-${i}`} c
+499  | opens: 63  | closes: 60  | diff: 3 |                     <span className="-ro
+500  | opens: 63  | closes: 60  | diff: 3 |                     <span className="abs
+501  | opens: 63  | closes: 61  | diff: 2 |                   </div>
+502  | opens: 63  | closes: 61  | diff: 2 |                 ))}
+503  | opens: 64  | closes: 61  | diff: 3 |                 <div className="relative
+504  | opens: 64  | closes: 61  | diff: 3 |                   <span className="text-
+505  | opens: 64  | closes: 62  | diff: 2 |                 </div>
+506  | opens: 64  | closes: 63  | diff: 1 |               </div>
+507  | opens: 64  | closes: 63  | diff: 1 | 
+508  | opens: 64  | closes: 63  | diff: 1 |               {/* R3: Yellow Row 1 (H: 8
+509  | opens: 65  | closes: 63  | diff: 2 |               <div className="grid w-ful
+510  | opens: 66  | closes: 63  | diff: 3 |                 <div className="border-l
+511  | opens: 66  | closes: 63  | diff: 3 |                   <span className="text-
+512  | opens: 66  | closes: 63  | diff: 3 |                   <span className="absol
+513  | opens: 66  | closes: 64  | diff: 2 |                 </div>
+514  | opens: 66  | closes: 64  | diff: 2 |                 {['A-31','A-55','A-35','
+515  | opens: 67  | closes: 64  | diff: 3 |                   <div key={`r3-${i}`} c
+516  | opens: 67  | closes: 64  | diff: 3 |                     <span className="tex
+517  | opens: 67  | closes: 64  | diff: 3 |                     <span className="abs
+518  | opens: 67  | closes: 65  | diff: 2 |                   </div>
+519  | opens: 67  | closes: 65  | diff: 2 |                 ))}
+520  | opens: 68  | closes: 65  | diff: 3 |                 <div className="border-r
+521  | opens: 68  | closes: 65  | diff: 3 |                   <span className="text-
+522  | opens: 68  | closes: 66  | diff: 2 |                 </div>
+523  | opens: 68  | closes: 67  | diff: 1 |               </div>
+524  | opens: 68  | closes: 67  | diff: 1 | 
+525  | opens: 68  | closes: 67  | diff: 1 |               {/* R Road 2: 35' */}
+526  | opens: 69  | closes: 67  | diff: 2 |               <div className="w-full bg-
+527  | opens: 69  | closes: 67  | diff: 2 |                 <div className="absolute
+528  | opens: 69  | closes: 67  | diff: 2 |                 <span className="relativ
+529  | opens: 69  | closes: 68  | diff: 1 |               </div>
+530  | opens: 69  | closes: 68  | diff: 1 | 
+531  | opens: 69  | closes: 68  | diff: 1 |               {/* R4: Yellow Row 2 (H: 8
+532  | opens: 70  | closes: 68  | diff: 2 |               <div className="grid w-ful
+533  | opens: 71  | closes: 68  | diff: 3 |                 <div className="border-l
+534  | opens: 71  | closes: 68  | diff: 3 |                   <span className="text-
+535  | opens: 71  | closes: 68  | diff: 3 |                   <span className="absol
+536  | opens: 71  | closes: 69  | diff: 2 |                 </div>
+537  | opens: 71  | closes: 69  | diff: 2 |                 {['A-52','A-52','A-55','
+538  | opens: 72  | closes: 69  | diff: 3 |                   <div key={`r4-${i}`} c
+539  | opens: 72  | closes: 69  | diff: 3 |                     <span className="tex
+540  | opens: 72  | closes: 69  | diff: 3 |                     <span className="abs
+541  | opens: 72  | closes: 70  | diff: 2 |                   </div>
+542  | opens: 72  | closes: 70  | diff: 2 |                 ))}
+543  | opens: 73  | closes: 70  | diff: 3 |                 <div className="border-r
+544  | opens: 73  | closes: 70  | diff: 3 |                    <span className="text
+545  | opens: 73  | closes: 71  | diff: 2 |                 </div>
+546  | opens: 73  | closes: 72  | diff: 1 |               </div>
+547  | opens: 73  | closes: 72  | diff: 1 | 
+548  | opens: 73  | closes: 72  | diff: 1 |               {/* NO ROAD underneath thi
+549  | opens: 73  | closes: 72  | diff: 1 |               {/* We'll preserve the lay
+550  | opens: 73  | closes: 72  | diff: 1 | 
+551  | opens: 73  | closes: 72  | diff: 1 |               {/* R5: Yellow Row 3 +  (H
+552  | opens: 74  | closes: 72  | diff: 2 |               <div className="grid w-ful
+553  | opens: 74  | closes: 72  | diff: 2 |                 {/* Top-Right  */}
+554  | opens: 75  | closes: 72  | diff: 3 |                 <div className="border-l
+555  | opens: 75  | closes: 72  | diff: 3 |                   <div className="absolu
+556  | opens: 75  | closes: 72  | diff: 3 |                   <span className="text-
+557  | opens: 75  | closes: 73  | diff: 2 |                 </div>
+558  | opens: 75  | closes: 73  | diff: 2 |                 {['A-36','A-37','A-33','
+559  | opens: 76  | closes: 73  | diff: 3 |                   <div key={`r5-${i}`} c
+560  | opens: 76  | closes: 73  | diff: 3 |                     <span className="tex
+561  | opens: 76  | closes: 73  | diff: 3 |                     <span className="abs
+562  | opens: 76  | closes: 74  | diff: 2 |                   </div>
+563  | opens: 76  | closes: 74  | diff: 2 |                 ))}
+564  | opens: 77  | closes: 74  | diff: 3 |                 <div className="border-r
+565  | opens: 77  | closes: 74  | diff: 3 |                   <span className="text-
+566  | opens: 77  | closes: 75  | diff: 2 |                 </div>
+567  | opens: 77  | closes: 76  | diff: 1 |               </div>
+568  | opens: 77  | closes: 76  | diff: 1 | 
+569  | opens: 77  | closes: 76  | diff: 1 |               {/* R Road 2.5 (Roundabout
+570  | opens: 78  | closes: 76  | diff: 2 |               <div className="w-full bg-
+571  | opens: 78  | closes: 76  | diff: 2 |                 <div className="absolute
+572  | opens: 78  | closes: 76  | diff: 2 |                 <span className="relativ
+573  | opens: 78  | closes: 77  | diff: 1 |               </div>
+574  | opens: 78  | closes: 77  | diff: 1 | 
+575  | opens: 78  | closes: 77  | diff: 1 |               {/* R6: Yellow Row 4 +  (H
+576  | opens: 79  | closes: 77  | diff: 2 |               <div className="grid w-ful
+577  | opens: 79  | closes: 77  | diff: 2 |                  {/* Bottom-Right  */}
+578  | opens: 80  | closes: 77  | diff: 3 |                  <div className="border-
+579  | opens: 80  | closes: 77  | diff: 3 |                   <div className="absolu
+580  | opens: 80  | closes: 77  | diff: 3 |                   <span className="text-
+581  | opens: 80  | closes: 78  | diff: 2 |                 </div>
+582  | opens: 80  | closes: 78  | diff: 2 |                 {['A-35','A-33','A-35','
+583  | opens: 81  | closes: 78  | diff: 3 |                   <div key={`r6-${i}`} c
+584  | opens: 81  | closes: 78  | diff: 3 |                     <span className="tex
+585  | opens: 81  | closes: 78  | diff: 3 |                     <span className="abs
+586  | opens: 81  | closes: 79  | diff: 2 |                   </div>
+587  | opens: 81  | closes: 79  | diff: 2 |                 ))}
+588  | opens: 82  | closes: 79  | diff: 3 |                 <div className="border-r
+589  | opens: 82  | closes: 79  | diff: 3 |                   <span className="text-
+590  | opens: 82  | closes: 80  | diff: 2 |                 </div>
+591  | opens: 82  | closes: 81  | diff: 1 |               </div>
+592  | opens: 82  | closes: 81  | diff: 1 | 
+593  | opens: 82  | closes: 81  | diff: 1 |               {/* R7: Yellow Row 5 (H: 8
+594  | opens: 83  | closes: 81  | diff: 2 |               <div className="grid w-ful
+595  | opens: 84  | closes: 81  | diff: 3 |                 <div className="border-l
+596  | opens: 84  | closes: 81  | diff: 3 |                   <span className="text-
+597  | opens: 84  | closes: 81  | diff: 3 |                   <span className="absol
+598  | opens: 84  | closes: 82  | diff: 2 |                 </div>
+599  | opens: 84  | closes: 82  | diff: 2 |                 {['A-32','A-23','A-24','
+600  | opens: 85  | closes: 82  | diff: 3 |                   <div key={`r7-${i}`} c
+601  | opens: 85  | closes: 82  | diff: 3 |                     <span className="tex
+602  | opens: 85  | closes: 82  | diff: 3 |                     <span className="abs
+603  | opens: 85  | closes: 83  | diff: 2 |                   </div>
+604  | opens: 85  | closes: 83  | diff: 2 |                 ))}
+605  | opens: 86  | closes: 83  | diff: 3 |                  <div className="border-
+606  | opens: 86  | closes: 83  | diff: 3 |                    <span className="text
+607  | opens: 86  | closes: 84  | diff: 2 |                  </div>
+608  | opens: 86  | closes: 85  | diff: 1 |               </div>
+609  | opens: 86  | closes: 85  | diff: 1 | 
+610  | opens: 86  | closes: 85  | diff: 1 |               {/* R Road 3: 30' */}
+611  | opens: 87  | closes: 85  | diff: 2 |               <div className="w-full bg-
+612  | opens: 87  | closes: 85  | diff: 2 |                 <div className="absolute
+613  | opens: 87  | closes: 85  | diff: 2 |                 <span className="relativ
+614  | opens: 87  | closes: 86  | diff: 1 |               </div>
+615  | opens: 87  | closes: 86  | diff: 1 | 
+616  | opens: 87  | closes: 86  | diff: 1 |               {/* R8: Yellow Row 6 (H: 8
+617  | opens: 88  | closes: 86  | diff: 2 |               <div className="grid w-ful
+618  | opens: 89  | closes: 86  | diff: 3 |                 <div className="border-l
+619  | opens: 89  | closes: 86  | diff: 3 |                   <span className="text-
+620  | opens: 89  | closes: 86  | diff: 3 |                   <span className="absol
+621  | opens: 89  | closes: 87  | diff: 2 |                 </div>
+622  | opens: 89  | closes: 87  | diff: 2 |                 {['A-23','A-34','A-19','
+623  | opens: 90  | closes: 87  | diff: 3 |                   <div key={`r8-${i}`} c
+624  | opens: 90  | closes: 87  | diff: 3 |                     <span className="tex
+625  | opens: 90  | closes: 87  | diff: 3 |                     <span className="abs
+626  | opens: 90  | closes: 88  | diff: 2 |                   </div>
+627  | opens: 90  | closes: 88  | diff: 2 |                 ))}
+628  | opens: 91  | closes: 88  | diff: 3 |                  <div className="border-
+629  | opens: 91  | closes: 88  | diff: 3 |                    <span className="text
+630  | opens: 91  | closes: 89  | diff: 2 |                  </div>
+631  | opens: 91  | closes: 90  | diff: 1 |               </div>
+632  | opens: 91  | closes: 90  | diff: 1 | 
+633  | opens: 91  | closes: 90  | diff: 1 |               {/* R9: Yellow Row 7 (H: 8
+634  | opens: 92  | closes: 90  | diff: 2 |               <div className="grid w-ful
+635  | opens: 93  | closes: 90  | diff: 3 |                 <div className="border-l
+636  | opens: 93  | closes: 90  | diff: 3 |                   <span className="text-
+637  | opens: 93  | closes: 90  | diff: 3 |                   <span className="absol
+638  | opens: 93  | closes: 91  | diff: 2 |                 </div>
+639  | opens: 93  | closes: 91  | diff: 2 |                 {['A-37','A-8','A-16','A
+640  | opens: 94  | closes: 91  | diff: 3 |                   <div key={`r9-${i}`} c
+641  | opens: 94  | closes: 91  | diff: 3 |                     <span className="tex
+642  | opens: 94  | closes: 91  | diff: 3 |                     <span className="abs
+643  | opens: 94  | closes: 92  | diff: 2 |                   </div>
+644  | opens: 94  | closes: 92  | diff: 2 |                 ))}
+645  | opens: 95  | closes: 92  | diff: 3 |                  <div className="border-
+646  | opens: 95  | closes: 92  | diff: 3 |                    <span className="text
+647  | opens: 95  | closes: 93  | diff: 2 |                  </div>
+648  | opens: 95  | closes: 94  | diff: 1 |               </div>
+649  | opens: 95  | closes: 94  | diff: 1 | 
+650  | opens: 95  | closes: 94  | diff: 1 |               {/* R Road 4: 30' */}
+651  | opens: 96  | closes: 94  | diff: 2 |               <div className="w-full bg-
+652  | opens: 96  | closes: 94  | diff: 2 |                 <div className="absolute
+653  | opens: 96  | closes: 94  | diff: 2 |                 <span className="relativ
+654  | opens: 96  | closes: 95  | diff: 1 |               </div>
+655  | opens: 96  | closes: 95  | diff: 1 | 
+656  | opens: 96  | closes: 95  | diff: 1 |               {/* R10: Yellow Row 8 (H: 
+657  | opens: 97  | closes: 95  | diff: 2 |               <div className="grid w-ful
+658  | opens: 98  | closes: 95  | diff: 3 |                 <div className="border-l
+659  | opens: 98  | closes: 95  | diff: 3 |                   <span className="text-
+660  | opens: 98  | closes: 95  | diff: 3 |                   <span className="absol
+661  | opens: 98  | closes: 96  | diff: 2 |                 </div>
+662  | opens: 98  | closes: 96  | diff: 2 |                 {['A-37','A-37','A-34','
+663  | opens: 99  | closes: 96  | diff: 3 |                   <div key={`r10-${i}`} 
+664  | opens: 99  | closes: 96  | diff: 3 |                     <span className="tex
+665  | opens: 99  | closes: 96  | diff: 3 |                     <span className="abs
+666  | opens: 99  | closes: 97  | diff: 2 |                   </div>
+667  | opens: 99  | closes: 97  | diff: 2 |                 ))}
+668  | opens: 100 | closes: 97  | diff: 3 |                  <div className="border-
+669  | opens: 100 | closes: 97  | diff: 3 |                    <span className="text
+670  | opens: 100 | closes: 98  | diff: 2 |                  </div>
+671  | opens: 100 | closes: 99  | diff: 1 |               </div>
+672  | opens: 100 | closes: 99  | diff: 1 | 
+673  | opens: 100 | closes: 99  | diff: 1 |               {/* R11: Pink Row (H: 85px
+674  | opens: 101 | closes: 99  | diff: 2 |               <div className="flex w-ful
+675  | opens: 102 | closes: 99  | diff: 3 |                 <div className="flex-1 g
+676  | opens: 102 | closes: 99  | diff: 3 |                   {Array.from({length: 1
+677  | opens: 103 | closes: 99  | diff: 4 |                     <div key={`r11-${i}`
+678  | opens: 103 | closes: 99  | diff: 4 |                       <span className="-
+679  | opens: 103 | closes: 100 | diff: 3 |                     </div>
+680  | opens: 103 | closes: 100 | diff: 3 |                   ))}
+681  | opens: 104 | closes: 100 | diff: 4 |                   <div className="border
+682  | opens: 104 | closes: 101 | diff: 3 |                   </div>
+683  | opens: 104 | closes: 102 | diff: 2 |                 </div>
+684  | opens: 104 | closes: 103 | diff: 1 |               </div>
+685  | opens: 104 | closes: 103 | diff: 1 | 
+686  | opens: 104 | closes: 103 | diff: 1 |               {/* R Road 5: 25' */}
+687  | opens: 105 | closes: 103 | diff: 2 |               <div className="w-full bg-
+688  | opens: 105 | closes: 103 | diff: 2 |                 <div className="absolute
+689  | opens: 105 | closes: 103 | diff: 2 |                 <span className="relativ
+690  | opens: 105 | closes: 104 | diff: 1 |               </div>
+691  | opens: 105 | closes: 104 | diff: 1 | 
+692  | opens: 105 | closes: 104 | diff: 1 |               <div className="w-full" st
+693  | opens: 105 | closes: 104 | diff: 1 | 
+694  | opens: 105 | closes: 105 | diff: 0 |             </div>
+695  | opens: 105 | closes: 106 | diff: -1 |           </div>
+696  | opens: 105 | closes: 107 | diff: -2 |         </div>
+697  | opens: 105 | closes: 108 | diff: -3 |       </div>
+698  | opens: 105 | closes: 108 | diff: -3 | 
+699  | opens: 105 | closes: 108 | diff: -3 |       {selectedPlot && createPortal(
+700  | opens: 106 | closes: 108 | diff: -2 |         <div className="fixed inset-0 z-
+701  | opens: 106 | closes: 108 | diff: -2 |           <button
+702  | opens: 106 | closes: 108 | diff: -2 |             type="button"
+703  | opens: 106 | closes: 108 | diff: -2 |             aria-label="Close booking mo
+704  | opens: 106 | closes: 108 | diff: -2 |             className="absolute inset-0 
+705  | opens: 106 | closes: 108 | diff: -2 |             onClick={() => setSelectedPl
+706  | opens: 106 | closes: 108 | diff: -2 |           />
+707  | opens: 106 | closes: 108 | diff: -2 | 
+708  | opens: 107 | closes: 108 | diff: -1 |           <div className="relative w-ful
+709  | opens: 107 | closes: 108 | diff: -1 |             <p className="text-[11px] up
+710  | opens: 107 | closes: 108 | diff: -1 |             <h3 className="text-3xl font
+711  | opens: 107 | closes: 108 | diff: -1 | 
+712  | opens: 107 | closes: 108 | diff: -1 |             {bookings[selectedPlot.id] ?
+713  | opens: 108 | closes: 108 | diff: 0 |               <div className="mt-5 round
+714  | opens: 108 | closes: 108 | diff: 0 |                 <p className="font-bold"
+715  | opens: 108 | closes: 108 | diff: 0 |                 <p className="text-sm mt
+716  | opens: 108 | closes: 109 | diff: -1 |               </div>
+717  | opens: 108 | closes: 109 | diff: -1 |             ) : (
+718  | opens: 108 | closes: 109 | diff: -1 |               <form onSubmit={handleBook
+719  | opens: 108 | closes: 109 | diff: -1 |                 <input
+720  | opens: 108 | closes: 109 | diff: -1 |                   required
+721  | opens: 108 | closes: 109 | diff: -1 |                   value={formData.name}
+722  | opens: 108 | closes: 109 | diff: -1 |                   onChange={(event) => s
+723  | opens: 108 | closes: 109 | diff: -1 |                   placeholder="Full Name
+724  | opens: 108 | closes: 109 | diff: -1 |                   className="w-full roun
+725  | opens: 108 | closes: 109 | diff: -1 |                 />
+726  | opens: 108 | closes: 109 | diff: -1 |                 <input
+727  | opens: 108 | closes: 109 | diff: -1 |                   required
+728  | opens: 108 | closes: 109 | diff: -1 |                   value={formData.phone}
+729  | opens: 108 | closes: 109 | diff: -1 |                   onChange={(event) => s
+730  | opens: 108 | closes: 109 | diff: -1 |                   placeholder="Phone Num
+731  | opens: 108 | closes: 109 | diff: -1 |                   className="w-full roun
+732  | opens: 108 | closes: 109 | diff: -1 |                 />
+733  | opens: 108 | closes: 109 | diff: -1 |                 <input
+734  | opens: 108 | closes: 109 | diff: -1 |                   required
+735  | opens: 108 | closes: 109 | diff: -1 |                   type="email"
+736  | opens: 108 | closes: 109 | diff: -1 |                   value={formData.email}
+737  | opens: 108 | closes: 109 | diff: -1 |                   onChange={(event) => s
+738  | opens: 108 | closes: 109 | diff: -1 |                   placeholder="Email Add
+739  | opens: 108 | closes: 109 | diff: -1 |                   className="w-full roun
+740  | opens: 108 | closes: 109 | diff: -1 |                 />
+741  | opens: 108 | closes: 109 | diff: -1 | 
+742  | opens: 108 | closes: 109 | diff: -1 |                 <button
+743  | opens: 108 | closes: 109 | diff: -1 |                   type="submit"
+744  | opens: 108 | closes: 109 | diff: -1 |                   className="w-full roun
+745  | opens: 108 | closes: 109 | diff: -1 |                 >
+746  | opens: 108 | closes: 109 | diff: -1 |                   Confirm Booking
+747  | opens: 108 | closes: 109 | diff: -1 |                 </button>
+748  | opens: 108 | closes: 109 | diff: -1 |               </form>
+749  | opens: 108 | closes: 109 | diff: -1 |             )}
+750  | opens: 108 | closes: 109 | diff: -1 | 
+751  | opens: 108 | closes: 109 | diff: -1 |             <button
+752  | opens: 108 | closes: 109 | diff: -1 |               type="button"
+753  | opens: 108 | closes: 109 | diff: -1 |               onClick={() => setSelected
+754  | opens: 108 | closes: 109 | diff: -1 |               className="mt-4 w-full rou
+755  | opens: 108 | closes: 109 | diff: -1 |             >
+756  | opens: 108 | closes: 109 | diff: -1 |               Close
+757  | opens: 108 | closes: 109 | diff: -1 |             </button>
+758  | opens: 108 | closes: 110 | diff: -2 |           </div>
+759  | opens: 108 | closes: 111 | diff: -3 |         </div>,
+760  | opens: 108 | closes: 111 | diff: -3 |         document.body
+761  | opens: 108 | closes: 111 | diff: -3 |       )}
+762  | opens: 108 | closes: 111 | diff: -3 |     </>
+763  | opens: 108 | closes: 111 | diff: -3 |   );
+764  | opens: 108 | closes: 111 | diff: -3 | };
+765  | opens: 108 | closes: 111 | diff: -3 | 
+766  | opens: 108 | closes: 111 | diff: -3 | export default RiverGreenMap;

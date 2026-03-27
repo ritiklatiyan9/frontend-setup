@@ -65,7 +65,7 @@ const HighEndAboutUs = () => {
                     Our story began with a simple yet profound realization: that a home is more than just a structure; it's the foundation of a life well-lived. In the bustling heart of Meerut, amidst the rapid growth of the city, we saw a need for spaces that offer both luxury and a deep connection to nature.
                   </p>
                   <p>
-                    Defence Garden was born from this vision. We didn't just want to build plots; we wanted to curate environments. From the initial blueprint to the final blade of grass in our parks, every detail has been meticulously planned to foster community, sustainability, and timeless elegance.
+                    Defence Garden was born from this vision. We didn't just want to build plots; we wanted to curate environments. From the initial blueprint to the final blade of grass in our s, every detail has been meticulously planned to foster community, sustainability, and timeless elegance.
                   </p>
                   <p>
                     Today, we continue to push boundaries, blending traditional values with modern innovation to create townships that aren't just lived in, but loved for generations.

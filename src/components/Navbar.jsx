@@ -4,6 +4,8 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, Home, ScrollText, TrendingUp, Building2, Phone, Mail } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
+const SALES_APP_URL = 'https://main-sales-rg.vercel.app/';
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -27,12 +29,13 @@ export default function Navbar() {
   // Split links for balanced desktop layout (Left & Right)
   const leftLinks = [
     { label: 'Home', path: '/', icon: Home },
+      { label: 'Colonies', path: '/ourproject', icon: Building2 },
     { label: 'About', path: '/about', icon: ScrollText },
-    { label: 'Investments', path: '/investment', icon: TrendingUp },
+    
   ];
 
   const rightLinks = [
-    { label: 'Our Projects', path: '/ourproject', icon: Building2 },
+  { label: 'Investments', path: '/investment', icon: TrendingUp },
     { label: 'Contact', path: '/contact', icon: Mail },
   ];
 
@@ -140,13 +143,15 @@ export default function Navbar() {
                 </NavLink>
               ))}
 
-              {/* Phone Button */}
+              {/* Sales App Button */}
               <a
-                href="tel:9494168733"
+                href={SALES_APP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="px-6 py-2.5 bg-[#F2F0E9] border border-gray-200 rounded-full font-bold text-[10px] xl:text-[11px] tracking-widest text-black hover:bg-black hover:text-white transition-all uppercase flex items-center gap-2 shadow-sm"
               >
                 <Phone className="w-3.5 h-3.5" />
-                949-416-8733
+                Sales Software
               </a>
             </div>
 
@@ -174,8 +179,13 @@ export default function Navbar() {
               </span>
             </NavLink>
 
-            {/* Mobile Phone Icon */}
-            <a href="tel:9494168733" className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gray-200 flex items-center justify-center hover:bg-gray-50 transition-all text-black">
+            {/* Mobile Sales Link */}
+            <a
+              href={SALES_APP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gray-200 flex items-center justify-center hover:bg-gray-50 transition-all text-black"
+            >
               <Phone className="w-4 h-4 sm:w-5 sm:h-5" />
             </a>
           </div>
@@ -247,11 +257,13 @@ export default function Navbar() {
                   {/* Drawer Footer CTA */}
                   <div className="mt-auto pt-8 border-t border-gray-100 space-y-6">
                     <a
-                      href="tel:9494168733"
+                      href={SALES_APP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       onClick={() => setIsOpen(false)}
                       className="w-full flex items-center justify-center gap-3 py-4 bg-black text-white rounded-xl font-bold uppercase tracking-widest text-sm hover:bg-gray-800 transition-colors shadow-lg"
                     >
-                      <Phone className="w-4 h-4" /> 949-416-8733
+                      <Phone className="w-4 h-4" /> Open Sales Software
                     </a>
                     <div className="text-center">
                       <p className="text-[10px] text-gray-400 uppercase tracking-widest">Est. 2023 • Investment Group</p>

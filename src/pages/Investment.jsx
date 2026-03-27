@@ -265,7 +265,7 @@ const RealEstateInvestmentPage = () => {
             {
               name: "Residential",
               tagline: "Dream Home Canvas",
-              features: ["Vastu Compliant Layouts", "Internal Grid Roads", "Secured Gated Entry", "Lush Green Parks"],
+              features: ["Vastu Compliant Layouts", "Internal Grid Roads", "Secured Gated Entry", "Lush Green s"],
             },
             {
               name: "Investment",
@@ -276,7 +276,7 @@ const RealEstateInvestmentPage = () => {
             {
               name: "Premium Corner",
               tagline: "Prime Visibility",
-              features: ["Wider Main Road Access", "Park Facing Options", "Better Ventilation", "Exclusive Entry Points"],
+              features: ["Wider Main Road Access", " Facing Options", "Better Ventilation", "Exclusive Entry Points"],
             },
           ].map((plan, idx) => (
             <motion.div
