@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Defence Garden</title>
+  <script>
+    // SPA fallback: some static hosts serve this 404.html for unknown routes.
+    // Preserve the original path/query/hash and redirect to "/" so React Router
+    // can take over once index.html boots.
+    (function () {
+      var loc = window.location;
+      var path = loc.pathname + loc.search + loc.hash;
+      if (path && path !== '/') {
+        try { sessionStorage.setItem('spa-redirect', path); } catch (e) {}
+      }
+      loc.replace('/');
+    })();
+  </script>
+</head>
+<body></body>
+</html>

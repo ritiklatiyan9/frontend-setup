@@ -134,11 +134,21 @@
   * {
     @apply border-border outline-ring/50;
     font-family: 'HW Cigars', serif !important;
-    text-shadow: 0.2px 0.2px 0.8px rgba(0, 0, 0, 0.08);
   }
 
+  /* text-shadow inherits — applying on body covers all text without forcing
+     every element on the page through the compositor on each scroll frame. */
   body {
     @apply bg-background text-foreground;
     font-family: 'HW Cigars', serif !important;
+    text-shadow: 0.2px 0.2px 0.8px rgba(0, 0, 0, 0.08);
+  }
+}
+
+@layer utilities {
+  .mobile-stable-layer {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
   }
 }

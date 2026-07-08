@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Backend-facing utility pages — no value in search results
+Disallow: /verify-receipt
+Disallow: /booking/
+
+Sitemap: https://defencegarden.com/sitemap.xml

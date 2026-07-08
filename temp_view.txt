@@ -1,0 +1,103 @@
+
+>       {/* ================= LOWER EXTENSION (ORIGINAL-LIKE) ================= */}
+        <div className="absolute z-[15] overflow-hidden" style={{ left: '60px', top: '1120px', width: '1280px', height: '400px' }}>
+          
+          {/* 1. CENTRAL VERTICAL ROAD (The main spine going down, masked perfectly at the bottom) */}
+          <div className="absolute bg-[#585c66] border-x-[2px] border-[#3f434a] z-[15] shadow-md" 
+               style={{ left: '590px', top: '0px', width: '40px', height: '350px' }}>
+               <div className="absolute h-full w-0 border-l-[2px] border-dashed border-white/40 left-[18px]"></div>
+               {/* Yellow Car driving down the road */}
+               <div className="absolute top-[80px] left-[10px] w-[14px] h-[26px] bg-[#eab308] rounded-[3px] border border-[#a16207] shadow-sm flex flex-col justify-between items-center py-[4px]">
+                   <div className="w-[8px] h-[4px] bg-black/80 rounded-[1px]"></div>
+                   <div className="w-[8px] h-[3px] bg-black/80 rounded-[1px]"></div>
+               </div>
+          </div>
+  
+          {/* 2. LEFT GREEN AREA (Drops straight down until the diagonal mask cuts it off) */}
+          <div className="absolute bg-[#7CB857] border-x-[2px] border-[#38641C] shadow-inner z-[10]" 
+               style={{ left: '0px', top: '25px', width: '595px', height: '150px' }}>
+              <div className="absolute inset-0 opacity-25" style={{ backgroundImage: 'radial-gradient(#1A3B08 2px, transparent 2px)', backgroundSize: '15px 15px' }} />
+              <span className="absolute text-[#2a4f15] font-bold text-[18px] tracking-[4px] uppercase drop-shadow" style={{ top: '50px', left: '10px' }}>GREEN AREA</span>
+              <div className="absolute right-[80px] top-[100px] text-3xl opacity-80 z-20">🌳 🌲</div>
+              <div className="absolute left-[80px] top-[140px] text-3xl opacity-80 z-20">🌲 🌳</div>
+          </div>
+  
+          {/* 3. RIGHT PUBLIC  (Drops straight down until the diagonal mask cuts it off) */}
+          <div className="absolute bg-[#7CB857] border-x-[2px] border-[#38641C] shadow-inner z-[10]" 
+               style={{ left: '630px', top: '0px', width: '450px', height: '250px' }}>
+              <div className="absolute inset-0 opacity-25" style={{ backgroundImage: 'radial-gradient(#1A3B08 2px, transparent 2px)', backgroundSize: '15px 15px' }} />
+              <span className="absolute text-[#2a4f15] font-bold text-[18px] tracking-[4px] uppercase drop-shadow" style={{ top: '50px', left: '220px' }}>PUBLIC </span>
+              <div className="absolute left-[100px] top-[100px] text-4xl opacity-80">🌲 🌳 🌲</div>
+              <div className="absolute right-[150px] top-[130px] text-3xl opacity-80">🌳 🌲</div>
+          </div>
+  
+          {/* ============================================================================================================== */}
+          {/* 4. MASTER DIAGONAL SYSTEM (Wraps all slanted lower roads and perfectly slices the Green Areas dynamically!)  */}
+          {/* Origin is perfectly pinned to the right edge of intersection x=680px so math is flawlessly aligned          */}
+          <div className="absolute z-[30] w-[1500px] h-[350px]"
+               style={{ left: '-50px', top: '220px', transform: 'rotate(-13.5deg)', transformOrigin: '680px 0px' }}>
+               
+               {/* THE MASK: Completely hides the messy overgrown rectangle trails from above forming the perfect angle */}
+               <div className="absolute inset-0 bg-[#E8E4D9] shadow-[0_-8px_15px_rgba(0,0,0,0.15)] content-none" />
+  
+               {/* INTERSECTION CAP: Covers the vertical road exactly at the intersection */}
+               <div className="absolute bg-[#585c66] flex items-center justify-center flex-col gap-2 z-10" 
+                    style={{ left: '640px', top: '0', width: '40px', height: '60px' }}>
+                   <div className="w-[80%] h-[4px] bg-white rounded-sm opacity-90 mt-1" />
+                   <div className="w-[80%] h-[4px] bg-white rounded-sm opacity-90" />
+                   <div className="w-[80%] h-[4px] bg-white rounded-sm opacity-90" />
+               </div>
+  
+               {/* SHAMLI MAIN ROAD (Right Side) */}
+               <div className="absolute bg-[#585c66] border-y-[3px] border-[#3f434a] flex items-center"
+                    style={{ left: '680px', top: '0', width: '820px', height: '60px' }}>
+                    <div className="absolute w-full border-t-[3px] border-dashed border-white/50 top-[28px]" />
+                    <span className="relative text-white/90 font-bold text-[14px] tracking-[4px] uppercase drop-shadow-md ml-[60px]">
+                        SHAMLI-MALHENDI GANGOH ROAD
+                    </span>
+               </div>
+  
+               {/* LEFT SECONDARY ROAD (25' WD) */}
+               <div className="absolute bg-[#585c66] border-y-[2px] border-[#3f434a] flex flex-col justify-center"
+                    style={{ left: '95px', top: '0', width: '545px', height: '25px' }}>
+                    <span className="absolute right-[40px] top-[4px] text-[10px] font-bold text-white/80 tracking-[2px] uppercase drop-shadow-sm">ROAD 25'-0" WD.</span>
+               </div>
+  
+               {/* LEFT WRAP-AROUND BOUNDARY ROAD */}
+               <div className="absolute bg-[#585c66] border-l-[3px] border-b-[3px] border-[#3f434a] rounded-bl-[35px] shadow-sm z-10"
+                    style={{ left: '65px', top: '0px', width: '30px', height: '105px' }} />
+               <div className="absolute bg-[#585c66] border-b-[3px] border-[#3f434a] shadow-sm z-10"
+                    style={{ left: '95px', top: '85px', width: '545px', height: '20px' }}></div>
+  
+               {/* RED PLOT GRID (G-1 to G-16) perfectly tucked into the diagonal bracket! */}
+               <div className="absolute bg-[#d65d45] border-[2px] border-[#b04530] flex flex-col overflow-hidden shadow-inner z-[20]"
+                    style={{ left: '95px', top: '25px', width: '545px', height: '60px' }}>
+                    {/* Row 1 Top */}
+                    <div className="flex w-full h-1/2 border-b-[2px] border-[#b04530]">
+                        {['G-1','G-2','G-3','G-4','G-5','G-6','G-7','G-8'].map((plotId) => {
+                            const isBooked = Boolean(bookings[plotId]);
+                            return (
+                                <div key={`g-${plotId}`} data-plot-id={plotId} onClick={(e) => { e.stopPropagation(); if(typeof handleMapPlotOpen === 'function') handleMapPlotOpen(plotId); }} 
+                                     className={`relative flex items-center justify-center border-r-[2px] border-[#b04530] cursor-pointer transition-all hover:bg-[#e87058] flex-1 ${isBooked ? 'bg-[#7d1212] pointer-events-none' : ''}`}>
+                                    <span className={`text-[10px] font-extrabold ${isBooked ? 'text-white/40' : 'text-white'} drop-shadow-sm`}>{plotId}</span>
+                                    {isBooked && (
+                                      <div className="absolute inset-0 flex items-center justify-center bg-black/40 backdrop-blur-[1px]">
+                                        <span className="text-[7px] font-bold text-white uppercase tracking-wider rotate-[-15deg] bg-red-600/90 px-[2px] rounded-sm border border-red-500 shadow-sm">Sold</span>
+                                      </div>
+                                    )}
+                                </div>
+                            );
+                        })}
+                    </div>
+                    {/* Row 2 Bottom */}
+                    <div className="flex w-full h-1/2">
+                        {['G-9','G-10','G-11','G-12','G-13','G-14','G-15','G-16'].map((plotId) => {
+                            const isBooked = Boolean(bookings[plotId]);
+                            return (
+                                <div key={`g-${plotId}`} data-plot-id={plotId} onClick={(e) => { e.stopPropagation(); if(typeof handleMapPlotOpen === 'function') handleMapPlotOpen(plotId); }} 
+                                     className={`relative flex items-center justify-center border-r-[2px] border-[#b04530] cursor-pointer transition-all hover:bg-[#e87058] flex-1 ${isBooked ? 'bg-[#7d1212] pointer-events-none' : ''}`}>
+                                    <span className={`text-[10px] font-extrabold ${isBooked ? 'text-white/40' : 'text-white'} drop-shadow-sm`}>{plotId}</span>
+                                    {isBooked && (
+                                      <div className="absolute inset-0 flex items-center justify-center bg-black/40 backdrop-blur-[1px]">
+                                        <span className="text-[7px] font-bold text-white uppercase tracking-wider rotate-[-15deg] bg-red-600/90 px-[2px] rounded-sm border border-red-500 shadow-sm">Sold</span>
+

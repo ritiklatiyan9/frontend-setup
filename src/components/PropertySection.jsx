@@ -1,147 +1,46 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { MapPin, ArrowRight, Compass } from 'lucide-react';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { MapPin, Compass, Sparkles, Building2, Calendar } from 'lucide-react';
 import leftTree from '../assets/lefttree.png';
+import logo from '../assets/logo.png';
 import rightTree from '../assets/righttree.png';
-import HLSVideoPlayer from './HLSVideoPlayer';
-
-// Compressed videos (480p, medium quality, web-optimized, git-safe)
-import vid1 from '../assets/compressed/DJI_0052.mp4';
-import vid2 from '../assets/compressed/DJI_0056.mp4';
-import vid3 from '../assets/compressed/DJI_0977.mp4';
-import vid4 from '../assets/compressed/DJI_0991.mp4';
-
-const properties = [
-    {
-        id: 1,
-        title: "The Glass Pavilion",
-        location: "Beverly Hills, CA",
-        category: "Private Estate",
-        description: "A seamless fusion of indoor and outdoor living, wrapped in floor-to-ceiling glass.",
-        video: vid1,
-    },
-    {
-        id: 2,
-        title: "Modern Oasis",
-        location: "Malibu, CA",
-        category: "Coastal Retreat",
-        description: "Where Pacific breezes meet architectural excellence — a sanctuary sculpted by the ocean.",
-        video: vid2,
-    },
-    {
-        id: 3,
-        title: "The Stone Manor",
-        location: "Bel Air, CA",
-        category: "Heritage Residence",
-        description: "Timeless European stone craftsmanship set within manicured grounds.",
-        video: vid3,
-    },
-    {
-        id: 4,
-        title: "Skyline Penthouse",
-        location: "West Hollywood, CA",
-        category: "Urban Pinnacle",
-        description: "A sky-high canvas of concrete and light, designed for those who prefer their horizon unobstructed.",
-        video: vid4,
-    }
-];
-
-const PropertyCard = ({ prop, idx }) => {
-    return (
-        <div
-            className="group relative bg-white flex-shrink-0 w-[80vw] sm:w-[85vw] md:w-[600px] h-[55vh] sm:h-[65vh] md:h-[70vh] shadow-xl overflow-hidden"
-        >
-            <div className="absolute inset-0">
-                <HLSVideoPlayer
-                    mp4Src={prop.video}
-                    loop={true}
-                    muted={true}
-                    playsInline={true}
-                    className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors duration-500" />
-            </div>
-
-            <div className="absolute inset-0 p-5 sm:p-8 flex flex-col justify-end text-white">
-                <div className="translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                    <div className="flex items-center gap-2 mb-3">
-                        <MapPin className="w-4 h-4 text-[#8F7538]" />
-                        <span className="text-[10px] sm:text-xs font-bold tracking-widest uppercase">{prop.location}</span>
-                    </div>
-                    <h3 className="text-2xl sm:text-3xl md:text-5xl font-serif mb-2 sm:mb-4">{prop.title}</h3>
-                    <p className="text-sm md:text-base opacity-0 group-hover:opacity-90 transition-opacity duration-500 max-w-md font-light leading-relaxed">
-                        {prop.description}
-                    </p>
-                </div>
-
-                <div className="absolute top-5 right-5 sm:top-8 sm:right-8 text-4xl sm:text-6xl font-serif opacity-20 group-hover:opacity-100 transition-opacity duration-500 text-white">
-                    0{idx + 1}
-                </div>
-            </div>
-        </div>
-    );
-};
-
-const HorizontalScrollSection = () => {
-    const targetRef = useRef(null);
-
-    const { scrollYProgress } = useScroll({
-        target: targetRef,
-    });
-
-    const x = useTransform(scrollYProgress, [0, 1], ["0%", "-75%"]);
-
-    return (
-        <section ref={targetRef} className="relative h-[400vh] bg-white">
-            <div className="sticky top-0 h-screen flex items-center overflow-hidden">
-                <motion.div
-                    style={{ x }}
-                    className="flex gap-10 pl-[10vw] will-change-transform transform-gpu"
-                >
-                    {properties.map((prop, idx) => (
-                        <PropertyCard key={prop.id} prop={prop} idx={idx} />
-                    ))}
-                </motion.div>
-            </div>
-        </section>
-    );
-};
 
 const PropertySection = () => {
     return (
         <div className="bg-white text-[#0A0A0A]">
-            {/* HERO SECTION */}
-            <div className="relative h-[70vh] sm:h-screen flex flex-col items-center justify-center z-10 bg-white overflow-hidden">
-                {/* Left Tree */}
+            {/* HERO INTRO — premium editorial intro to the portfolio */}
+            <div className="relative min-h-[88vh] sm:min-h-screen flex flex-col items-center justify-center z-10 bg-gradient-to-b from-white via-[#fdfaf3] to-white overflow-hidden pt-20 pb-32 sm:py-24">
+                {/* Subtle dot/cross pattern overlay for premium texture */}
+                <div
+                    className="pointer-events-none absolute inset-0 opacity-[0.04]"
+                    style={{
+                        backgroundImage: 'radial-gradient(circle, #B49A5A 1.2px, transparent 1.2px)',
+                        backgroundSize: '36px 36px',
+                    }}
+                />
+
+                {/* Soft ambient gold glow at top */}
+                <div className="pointer-events-none absolute top-[-10%] left-1/2 -translate-x-1/2 w-[60vw] h-[40vw] rounded-full bg-[radial-gradient(ellipse,rgba(180,154,90,0.18)_0%,transparent_60%)] blur-2xl" />
+
+                {/* Palm trees — smaller + faded on mobile so they don't overlap content */}
                 <motion.img
                     src={leftTree}
                     initial={{ opacity: 0, x: -150, rotate: 0 }}
                     whileInView={{ opacity: 1, x: 0, rotate: 25 }}
-                    viewport={{ once: false, amount: 0.3 }}
-                    transition={{
-                        type: "spring",
-                        stiffness: 30,
-                        damping: 25,
-                        duration: 2.5
-                    }}
-                    className="absolute left-0 bottom-0 h-[50%] sm:h-[70%] object-contain pointer-events-none z-0 origin-bottom-left"
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ type: 'spring', stiffness: 30, damping: 25, duration: 2.5 }}
+                    className="absolute -left-8 sm:left-0 -bottom-4 sm:bottom-0 h-[22%] sm:h-[60%] md:h-[70%] object-contain pointer-events-none z-0 origin-bottom-left opacity-40 sm:opacity-100"
                 />
-
-                {/* Right Tree */}
                 <motion.img
                     src={rightTree}
                     initial={{ opacity: 0, x: 150, rotate: 0 }}
                     whileInView={{ opacity: 1, x: 0, rotate: -25 }}
-                    viewport={{ once: false, amount: 0.3 }}
-                    transition={{
-                        type: "spring",
-                        stiffness: 30,
-                        damping: 25,
-                        duration: 2.5
-                    }}
-                    className="absolute right-0 bottom-0 h-[50%] sm:h-[70%] object-contain pointer-events-none z-0 origin-bottom-right"
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ type: 'spring', stiffness: 30, damping: 25, duration: 2.5 }}
+                    className="absolute -right-8 sm:right-0 -bottom-4 sm:bottom-0 h-[22%] sm:h-[60%] md:h-[70%] object-contain pointer-events-none z-0 origin-bottom-right opacity-40 sm:opacity-100"
                 />
 
+                {/* Top gold drop line */}
                 <motion.div
                     initial={{ height: 0 }}
                     animate={{ height: 100 }}
@@ -149,36 +48,120 @@ const PropertySection = () => {
                     className="w-[1px] bg-gradient-to-b from-transparent to-[#bfa065] absolute top-0"
                 />
 
+                {/* Compass — rotates slowly */}
                 <motion.div
                     initial={{ scale: 0, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ delay: 0.5, duration: 0.8 }}
-                    className="mb-8 p-4 border border-gray-200 rounded-full bg-white shadow-sm relative z-20"
+                    className="relative z-20 mb-8 p-4 border border-[#bfa065]/30 rounded-full bg-white shadow-[0_15px_40px_rgba(180,154,90,0.18)]"
                 >
-                    <Compass className="w-6 h-6 text-[#bfa065]" strokeWidth={1} />
+                    {/* Outer rotating ring */}
+                    <motion.div
+                        animate={{ rotate: 360 }}
+                        transition={{ duration: 32, repeat: Infinity, ease: 'linear' }}
+                        className="absolute inset-1 rounded-full border border-dashed border-[#bfa065]/35"
+                    />
+                    <Compass className="relative w-6 h-6 text-[#bfa065]" strokeWidth={1} />
                 </motion.div>
 
-                <motion.h3
-                    initial={{ y: 20, opacity: 0 }}
+                {/* Tagline with separator pills */}
+                <motion.div
+                    initial={{ y: 14, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ delay: 0.8 }}
-                    className="text-[#AB8D54] text-xs font-bold tracking-[0.4em] uppercase mb-6"
+                    className="relative z-20 flex items-center gap-2 sm:gap-3 mb-5 sm:mb-7 px-4"
                 >
-                    Curated Portfolio
-                </motion.h3>
+                    <span className="h-[1px] w-5 sm:w-8 bg-[#bfa065]" />
+                    <span className="text-[#AB8D54] text-[9px] sm:text-[11px] font-bold tracking-[0.3em] sm:tracking-[0.4em] uppercase inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
+                        <Sparkles size={10} />
+                        Curated Portfolio
+                        <span className="text-[#bfa065]">·</span>
+                        Est. 2006
+                    </span>
+                    <span className="h-[1px] w-5 sm:w-8 bg-[#bfa065]" />
+                </motion.div>
 
-                <motion.h1
-                    initial={{ y: 30, opacity: 0 }}
+                {/* Headline — stacked reveal with gradient italic accent */}
+                <h1 className="relative z-20 text-center px-4 font-serif leading-[1.0]" style={{ fontSize: 'clamp(36px, 6vw, 86px)' }}>
+                    <span className="block overflow-hidden pb-1">
+                        <motion.span
+                            initial={{ y: '110%' }}
+                            animate={{ y: 0 }}
+                            transition={{ duration: 0.9, delay: 0.95, ease: [0.16, 1, 0.3, 1] }}
+                            className="block text-[#1a1a1a]"
+                        >
+                            Explore Our Premium
+                        </motion.span>
+                    </span>
+                    <span className="block overflow-hidden pb-2">
+                        <motion.span
+                            initial={{ y: '110%' }}
+                            animate={{ y: 0 }}
+                            transition={{ duration: 0.9, delay: 1.1, ease: [0.16, 1, 0.3, 1] }}
+                            className="block italic bg-gradient-to-r from-[#8c6d32] via-[#bfa065] to-[#8c6d32] bg-clip-text text-transparent"
+                        >
+                            Developments
+                        </motion.span>
+                    </span>
+                </h1>
+
+                {/* Sub line */}
+                <motion.p
+                    initial={{ y: 14, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
-                    transition={{ delay: 1 }}
-                    className="text-3xl sm:text-5xl md:text-7xl font-serif text-center max-w-4xl leading-tight px-4"
+                    transition={{ delay: 1.4, duration: 0.7 }}
+                    className="relative z-20 mt-6 max-w-xl text-center text-[#5d574d] text-[14px] sm:text-[15px] leading-relaxed px-6"
                 >
-                    Explore Our Premium<br /> Developments
-                </motion.h1>
-            </div>
+                    A curated collection of plotted townships across Shamli, Meerut &amp; Western UP — built with two decades of trust.
+                </motion.p>
 
-            {/* HORIZONTAL SCROLL SECTION */}
-            <HorizontalScrollSection />
+                {/* Stat ribbon */}
+                <motion.div
+                    initial={{ opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 1.6, duration: 0.7 }}
+                    className="relative z-20 mt-6 sm:mt-8 inline-flex items-center divide-x divide-[#1a1a1a]/10 rounded-full border border-[#bfa065]/30 bg-white/85 backdrop-blur-sm px-1.5 sm:px-2 py-1 shadow-[0_10px_30px_rgba(180,154,90,0.12)]"
+                >
+                    {[
+                        { icon: Building2, v: '10', l: 'Townships' },
+                        { icon: MapPin, v: '03', l: 'Cities' },
+                        { icon: Calendar, v: '20+', l: 'Years' },
+                    ].map((s) => (
+                        <div key={s.l} className="flex items-center gap-1.5 sm:gap-2.5 px-2.5 sm:px-5 py-2">
+                            <s.icon size={12} className="text-[#bfa065]" />
+                            <span className="font-serif text-sm sm:text-base text-[#1f1f1f]">{s.v}</span>
+                            <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.18em] sm:tracking-[0.22em] font-bold text-[#7a715f]">{s.l}</span>
+                        </div>
+                    ))}
+                </motion.div>
+
+                {/* Logo footer marker — flanked by hairlines */}
+                <motion.div
+                    initial={{ opacity: 0, y: 14 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 1.85, duration: 0.7 }}
+                    className="relative z-20 mt-10 flex items-center gap-4"
+                >
+                    <span className="h-[1px] w-10 sm:w-14 bg-gradient-to-r from-transparent to-[#bfa065]/60" />
+                    <img className="h-12 sm:h-14" src={logo} alt="Defence Garden" />
+                    <span className="h-[1px] w-10 sm:w-14 bg-gradient-to-l from-transparent to-[#bfa065]/60" />
+                </motion.div>
+
+                {/* Scroll cue */}
+                <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 2.1, duration: 0.7 }}
+                    className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2"
+                >
+                    <span className="text-[#7a715f] text-[9px] tracking-[0.35em] uppercase font-bold">Scroll</span>
+                    <motion.span
+                        animate={{ y: [0, 8, 0] }}
+                        transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+                        className="h-8 w-[1px] bg-gradient-to-b from-[#bfa065] to-transparent"
+                    />
+                </motion.div>
+            </div>
         </div>
     );
 };

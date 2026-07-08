@@ -1,170 +1,267 @@
-import React, { useRef } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { gsap } from 'gsap';
-import { useGSAP } from '@gsap/react';
 import {
   MapPin,
   Phone,
   Mail,
   Clock,
   ArrowRight,
-  Instagram,
-  Linkedin,
-  Facebook
+  Send,
+  MessageCircle,
+  ArrowUpRight,
 } from 'lucide-react';
+import { projects } from '@/data/projects';
+
+const EASE = [0.22, 1, 0.36, 1];
+
+const OFFICE_ADDRESS = 'River Green Colony , Shamli Rd, Shamli, Mundet Kalan, Uttar Pradesh 247776';
+const OFFICE_MAPS_URL = 'https://www.google.com/maps?q=VADHEH,+Shamli+Rd,+Shamli,+Mundetkalan,+Uttar+Pradesh+247776';
+const PHONE = '+91 99276 69955';
+const PHONE_HREF = 'tel:+919927669955';
+const WHATSAPP = 'https://wa.me/919927669955';
+const EMAIL = 'defencegarden009@gmail.com';
+
+const Reveal = ({ children, delay = 0, className = '' }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 24 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, margin: '-60px' }}
+    transition={{ duration: 0.7, delay, ease: EASE }}
+    className={className}
+  >
+    {children}
+  </motion.div>
+);
 
 export default function ContactUs() {
-  const containerRef = useRef(null);
+  const [form, setForm] = useState({ name: '', phone: '', message: '' });
+  const [sent, setSent] = useState(false);
 
-  useGSAP(() => {
-    gsap.from('.reveal-up', {
-      y: 50,
-      opacity: 0,
-      duration: 1,
-      stagger: 0.2,
-      ease: 'power3.out'
-    });
+  const handleChange = (e) => setForm((f) => ({ ...f, [e.target.id]: e.target.value }));
 
-    gsap.from('.arch-image', {
-      scale: 1.05,
-      opacity: 0,
-      duration: 1.5,
-      ease: 'expo.out'
-    });
-  }, { scope: containerRef });
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const text = `*New Inquiry — Defence Garden*%0A%0A*Name:* ${encodeURIComponent(form.name)}%0A*Phone:* ${encodeURIComponent(form.phone)}%0A*Message:* ${encodeURIComponent(form.message)}`;
+    window.open(`${WHATSAPP}?text=${text}`, '_blank');
+    setSent(true);
+    setTimeout(() => setSent(false), 4000);
+  };
+
+  const inputClass =
+    'w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3.5 text-sm text-white placeholder-white/30 outline-none transition-colors focus:border-[#B49A5A]/60 focus:bg-white/[0.05]';
 
   return (
-    <div ref={containerRef} className="min-h-screen bg-[#FAF9F6] text-zinc-900 font-sans">
+    <div className="min-h-screen overflow-x-hidden bg-[#0b0906] text-white selection:bg-[#B49A5A] selection:text-black">
+      {/* ===== HEADER ===== */}
+      <div className="relative overflow-hidden px-6 pt-32 pb-12 md:px-10 md:pt-40 md:pb-16">
+        <div className="pointer-events-none absolute right-[-4%] top-16 select-none">
+          <span className="font-serif italic leading-none text-white/[0.04] whitespace-nowrap" style={{ fontSize: 'clamp(100px, 18vw, 300px)' }}>
+            Contact
+          </span>
+        </div>
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(180,154,90,0.14)_0%,transparent_55%)]" />
 
-      {/* 1. TOP SECTION: Added more padding-top (pt-32) to prevent Navbar overlap */}
-      <section className="relative pt-32 md:pt-40 pb-20 px-6 lg:px-20 max-w-[1400px] mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+        <Reveal className="relative mx-auto max-w-7xl">
+          <span className="mb-4 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.35em] text-[#B49A5A]">
+            <span className="h-[1px] w-6 bg-[#B49A5A]" /> Get In Touch
+          </span>
+          <h1 className="max-w-3xl font-serif leading-[1.02]" style={{ fontSize: 'clamp(38px, 6vw, 84px)' }}>
+            Let's find your <span className="italic bg-gradient-to-r from-[#E8D08E] via-[#B49A5A] to-[#8c6d32] bg-clip-text text-transparent">forever address</span>.
+          </h1>
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/55 md:text-[15px]">
+            Free site visits with pickup for every colony. Message us and our team responds within working hours — usually much sooner.
+          </p>
+        </Reveal>
+      </div>
 
-          {/* Left Side: Text and Form */}
-          <div className="lg:col-span-7 space-y-10">
-            <div className="space-y-6">
-              <h1 className="reveal-up text-5xl lg:text-8xl font-light tracking-tight text-[#4A5D4E] leading-[1.1]">
-                Contact<br />
-                <span className="italic font-serif whitespace-nowrap">The River Green</span>
-              </h1>
-              <p className="reveal-up text-zinc-600 max-w-lg leading-relaxed text-lg font-light">
-                Our team is here to help you explore premium residential plots and guide you in finding the perfect place to build your dream home.
-              </p>
-            </div>
+      {/* ===== FORM + INFO ===== */}
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-6 pb-16 md:px-10 lg:grid-cols-12 lg:gap-8">
+        {/* FORM */}
+        <Reveal className="lg:col-span-7">
+          <form
+            onSubmit={handleSubmit}
+            className="relative h-full overflow-hidden rounded-[24px] border border-white/10 bg-gradient-to-br from-[#13100a] to-[#0d0b08] p-7 md:p-10"
+          >
+            <div className="absolute -top-px left-8 right-8 h-[1px] bg-gradient-to-r from-transparent via-[#B49A5A]/60 to-transparent" />
 
-            <form className="reveal-up space-y-5 max-w-xl">
-              <div className="space-y-4">
-                <input
-                  type="text"
-                  placeholder="Your Full Name"
-                  className="w-full p-4 bg-white border border-zinc-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#4A5D4E] transition-all shadow-sm"
-                />
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <input
-                    type="email"
-                    placeholder="Email Address"
-                    className="w-full p-4 bg-white border border-zinc-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#4A5D4E] transition-all shadow-sm"
-                  />
-                  <input
-                    type="tel"
-                    placeholder="Phone Number"
-                    className="w-full p-4 bg-white border border-zinc-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#4A5D4E] transition-all shadow-sm"
-                  />
-                </div>
-                <textarea
-                  placeholder="Tell us about your requirements..."
-                  rows="4"
-                  className="w-full p-4 bg-white border border-zinc-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#4A5D4E] transition-all shadow-sm resize-none"
-                ></textarea>
+            <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-[#B49A5A]">Send a Message</p>
+            <h2 className="mt-2 font-serif text-2xl text-white md:text-3xl">Book your free site visit</h2>
+
+            <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="name" className="mb-2 block text-[10px] font-bold uppercase tracking-[0.22em] text-white/45">Your Name</label>
+                <input id="name" type="text" required value={form.name} onChange={handleChange} placeholder="Full name" className={inputClass} />
               </div>
-
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="w-full md:w-auto bg-[#4A5D4E] text-white px-12 py-5 rounded-lg flex items-center justify-center gap-3 uppercase tracking-[0.2em] text-xs font-bold transition-all shadow-lg"
-              >
-                Book a Site Visit<ArrowRight size={16} />
-              </motion.button>
-            </form>
-          </div>
-
-          {/* Right Side: Arch Design Image */}
-          <div className="lg:col-span-5 relative flex justify-center lg:justify-end">
-            <div className="arch-image relative w-full max-w-[450px] aspect-[4/5] overflow-hidden rounded-t-full shadow-[0_30px_60px_-15px_rgba(0,0,0,0.3)] border-[12px] border-white bg-zinc-200">
-              <img
-                src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&q=80&w=1000"
-                alt="Luxury Mansion"
-                className="w-full h-full object-cover"
-                loading="eager"
-                onError={(e) => { e.target.src = "https://via.placeholder.com/500x700?text=Luxury+Home"; }}
+              <div>
+                <label htmlFor="phone" className="mb-2 block text-[10px] font-bold uppercase tracking-[0.22em] text-white/45">Phone</label>
+                <input id="phone" type="tel" required value={form.phone} onChange={handleChange} placeholder="+91 …" className={inputClass} />
+              </div>
+            </div>
+            <div className="mt-4">
+              <label htmlFor="message" className="mb-2 block text-[10px] font-bold uppercase tracking-[0.22em] text-white/45">Message</label>
+              <textarea
+                id="message"
+                rows={4}
+                value={form.message}
+                onChange={handleChange}
+                placeholder="Which colony are you interested in? Preferred visit day?"
+                className={`${inputClass} resize-none`}
               />
             </div>
+
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <button
+                type="submit"
+                className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#B49A5A] px-8 py-4 text-[11px] font-bold uppercase tracking-[0.22em] text-black transition-all hover:bg-white active:scale-[0.97]"
+              >
+                {sent ? 'Opening WhatsApp…' : 'Send via WhatsApp'}
+                <Send size={13} className="transition-transform group-hover:translate-x-1" />
+              </button>
+              <p className="text-[11px] leading-relaxed text-white/35">
+                Opens WhatsApp with your message pre-filled — no forms lost in inboxes.
+              </p>
+            </div>
+          </form>
+        </Reveal>
+
+        {/* INFO STACK */}
+        <div className="flex flex-col gap-4 lg:col-span-5">
+          {/* Main office — the anchor card */}
+          <Reveal delay={0.08}>
+            <a
+              href={OFFICE_MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block overflow-hidden rounded-[24px] border border-[#B49A5A]/30 bg-gradient-to-br from-[#1a140a] to-[#0d0b08] p-6 transition-colors hover:border-[#B49A5A]/60 md:p-7"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#B49A5A]/15 text-[#E8D08E]">
+                  <MapPin size={20} strokeWidth={1.5} />
+                </div>
+                <ArrowUpRight size={18} className="text-white/25 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#E8D08E]" />
+              </div>
+              <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.28em] text-[#B49A5A]">Main Office</p>
+              <p className="mt-1.5 font-serif text-lg leading-snug text-white md:text-xl">{OFFICE_ADDRESS}</p>
+              <span className="mt-3 inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-[#E8D08E]">
+                Open in Google Maps <ArrowRight size={11} />
+              </span>
+            </a>
+          </Reveal>
+
+          {/* Call + Email */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <Reveal delay={0.14}>
+              <a href={PHONE_HREF} className="group block h-full rounded-[24px] border border-white/10 bg-white/[0.02] p-6 transition-colors hover:border-[#B49A5A]/40">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#B49A5A]/15 text-[#E8D08E]">
+                  <Phone size={19} strokeWidth={1.5} />
+                </div>
+                <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.28em] text-white/40">Call Us</p>
+                <p className="mt-1 text-sm text-white transition-colors group-hover:text-[#E8D08E]">{PHONE}</p>
+              </a>
+            </Reveal>
+            <Reveal delay={0.18}>
+              <a href={`mailto:${EMAIL}`} className="group block h-full rounded-[24px] border border-white/10 bg-white/[0.02] p-6 transition-colors hover:border-[#B49A5A]/40">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#B49A5A]/15 text-[#E8D08E]">
+                  <Mail size={19} strokeWidth={1.5} />
+                </div>
+                <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.28em] text-white/40">Email Us</p>
+                <p className="mt-1 break-all text-sm text-white transition-colors group-hover:text-[#E8D08E]">{EMAIL}</p>
+              </a>
+            </Reveal>
           </div>
+
+          {/* Hours + WhatsApp */}
+          <Reveal delay={0.22}>
+            <div className="flex items-center justify-between gap-4 rounded-[24px] border border-white/10 bg-white/[0.02] p-6">
+              <div className="flex items-center gap-4">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#B49A5A]/15 text-[#E8D08E]">
+                  <Clock size={19} strokeWidth={1.5} />
+                </div>
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-white/40">Working Hours</p>
+                  <p className="mt-1 text-sm text-white">Mon – Sat · 9 AM – 8 PM</p>
+                </div>
+              </div>
+              <a
+                href={WHATSAPP}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chat on WhatsApp"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white transition-transform hover:scale-110 active:scale-95"
+              >
+                <MessageCircle size={20} />
+              </a>
+            </div>
+          </Reveal>
         </div>
-      </section>
+      </div>
 
-      {/* 2. MIDDLE SECTION: Quick Info Bar */}
-      <section className="bg-white py-24 px-6 border-t border-zinc-100">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-16">
-          <div className="flex flex-col items-center text-center space-y-5 group">
-            <div className="w-20 h-20 rounded-full bg-[#f4f7f4] flex items-center justify-center text-[#4A5D4E] group-hover:bg-[#4A5D4E] group-hover:text-white transition-all duration-500 shadow-sm">
-              <MapPin size={32} />
+      {/* ===== SITE LOCATIONS — compact chips ===== */}
+      <div className="mx-auto max-w-7xl px-6 pb-16 md:px-10">
+        <Reveal>
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-[#B49A5A]">Site Locations</p>
+              <h2 className="mt-1 font-serif text-2xl text-white md:text-3xl">Visit any colony</h2>
             </div>
-            <div className="space-y-2">
-              <h3 className="text-2xl font-medium tracking-tight">Location</h3>
-              <p className="text-zinc-500 font-light leading-relaxed">123 Luxury Boulevard, <br /> Skyline Tower, Mumbai 400001</p>
-            </div>
+            <p className="hidden max-w-xs text-right text-[12px] leading-relaxed text-white/40 sm:block">
+              Tap a colony to open its location — pickup available for every site visit.
+            </p>
           </div>
+        </Reveal>
 
-          <div className="flex flex-col items-center text-center space-y-5 group">
-            <div className="w-20 h-20 rounded-full bg-[#f4f7f4] flex items-center justify-center text-[#4A5D4E] group-hover:bg-[#4A5D4E] group-hover:text-white transition-all duration-500 shadow-sm">
-              <Phone size={32} />
-            </div>
-            <div className="space-y-2">
-              <h3 className="text-2xl font-medium tracking-tight">Direct Line</h3>
-              <p className="text-zinc-500 font-light leading-relaxed">Sales: +91 98765 43210 <br /> Support: +91 22 4500 9000</p>
-            </div>
+        <Reveal delay={0.08}>
+          <div className="flex flex-wrap gap-2.5">
+            {projects.map((p) => (
+              <a
+                key={p.id}
+                href={p.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.03] py-2.5 pl-4 pr-3 text-[12px] text-white/70 transition-all hover:border-[#B49A5A]/60 hover:bg-[#B49A5A]/10 hover:text-white"
+              >
+                <MapPin size={12} className="text-[#B49A5A]" />
+                {p.title} · {p.location.split(',')[0]}
+                <ArrowUpRight size={12} className="text-white/25 transition-colors group-hover:text-[#E8D08E]" />
+              </a>
+            ))}
           </div>
+        </Reveal>
+      </div>
 
-          <div className="flex flex-col items-center text-center space-y-5 group">
-            <div className="w-20 h-20 rounded-full bg-[#f4f7f4] flex items-center justify-center text-[#4A5D4E] group-hover:bg-[#4A5D4E] group-hover:text-white transition-all duration-500 shadow-sm">
-              <Clock size={32} />
-            </div>
-            <div className="space-y-2">
-              <h3 className="text-2xl font-medium tracking-tight">Working Hours</h3>
-              <p className="text-zinc-500 font-light leading-relaxed">Monday - Saturday <br /> 09:00 AM - 08:00 PM</p>
-            </div>
+      {/* ===== MAP — main office ===== */}
+      <div className="mx-auto max-w-7xl px-6 pb-20 md:px-10">
+        <Reveal>
+          <div className="relative h-[380px] overflow-hidden rounded-[24px] border border-white/10 md:h-[460px]">
+            <iframe
+              src="https://www.google.com/maps?q=VADHEH,+Shamli+Rd,+Shamli,+Mundetkalan,+Uttar+Pradesh+247776&output=embed"
+              width="100%"
+              height="100%"
+              style={{ border: 0, filter: 'grayscale(0.2) contrast(1.05)' }}
+              allowFullScreen=""
+              loading="lazy"
+              title="Defence Garden Main Office — VADHEH, Shamli Rd, Shamli"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+            {/* Office label overlay */}
+            <a
+              href={OFFICE_MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#0b0906]/90 px-5 py-4 backdrop-blur-md transition-colors hover:border-[#B49A5A]/50 sm:right-auto sm:max-w-md"
+            >
+              <div className="flex items-center gap-3">
+                <MapPin size={16} className="shrink-0 text-[#E8D08E]" />
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#B49A5A]">Main Office</p>
+                  <p className="mt-0.5 text-[13px] leading-snug text-white">{OFFICE_ADDRESS}</p>
+                </div>
+              </div>
+              <ArrowUpRight size={16} className="shrink-0 text-white/30 transition-colors group-hover:text-[#E8D08E]" />
+            </a>
           </div>
-        </div>
-      </section>
-
-      {/* 3. FULL WIDTH GOOGLE MAP */}
-      <section className="w-full h-[550px] relative bg-zinc-200">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.796941589332!2d72.833501315!3d18.9405021!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7d1e848143615%3A0x7d808e04b4916a2a!2sMumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1625656565656!5m2!1sen!2sin"
-          width="100%"
-          height="100%"
-          style={{ border: 0, filter: 'grayscale(100%) contrast(1.1)' }}
-          allowFullScreen=""
-          loading="lazy"
-          title="Estate Elite Office"
-        ></iframe>
-        <div className="absolute inset-0 pointer-events-none shadow-[inset_0_0_100px_rgba(0,0,0,0.05)]" />
-      </section>
-
-      {/* 4. FOOTER */}
-      <footer className="py-16 bg-white text-center">
-        <div className="flex justify-center gap-10 mb-8">
-          <Instagram size={22} className="text-zinc-400 hover:text-[#4A5D4E] cursor-pointer transition-all hover:-translate-y-1" />
-          <Linkedin size={22} className="text-zinc-400 hover:text-[#4A5D4E] cursor-pointer transition-all hover:-translate-y-1" />
-          <Facebook size={22} className="text-zinc-400 hover:text-[#4A5D4E] cursor-pointer transition-all hover:-translate-y-1" />
-        </div>
-        <div className="w-24 h-[1px] bg-zinc-200 mx-auto mb-8" />
-        <p className="text-[11px] text-zinc-400 uppercase tracking-[0.5em] font-medium">
-          © 2026 The River Green Estates • Designed for Modern Living
-        </p>
-      </footer>
-
+        </Reveal>
+      </div>
     </div>
   );
 }

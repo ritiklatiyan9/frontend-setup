@@ -33,3 +33,7 @@ public/videos/
 # Allow compressed versions (git-safe, <100MB each)
 !src/assets/compressed/
 !src/assets/compressed/*.mp4
+
+# Raw colony originals (photos + drone videos) — site uses src/assets/compressed/ copies
+src/assets/Colonies/
+dist.zip

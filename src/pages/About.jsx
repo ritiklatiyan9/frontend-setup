@@ -1,317 +1,681 @@
-import React, { useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { X } from 'lucide-react';
-import newHomeVideo from '../assets/newhome.mp4';
-import r0Image from '../assets/r0.png';
-import LazyVideo from '../components/LazyVideo';
-import r1 from '../assets/r1.png';
-import r2 from '../assets/r2.png';
-import r3 from '../assets/r3.png';
+import {
+  ArrowRight,
+  Compass,
+  Leaf,
+  Mail,
+  MapPin,
+  Phone,
+  ShieldCheck,
+  Sparkles,
+  Quote,
+} from 'lucide-react';
+import newHomeVideo from '../assets/compressed/newhome-web.mp4';
+import SmoothScroll from '../components/SmoothScroll';
+import r1 from '../assets/compressed/img/r1.webp';
+import r2 from '../assets/compressed/img/r2.webp';
+import r3 from '../assets/compressed/img/r3.webp';
+import r4 from '../assets/compressed/img/r4.webp';
 
-const colors = {
-  bg: "#FAF9F6",
-  text: "#1A1A1A",
-  accent: "#C5A059",
-  card: "#FFFFFF"
-};
+const EASE = [0.22, 1, 0.36, 1];
 
-const HighEndAboutUs = () => {
+const STATS = [
+  { value: '5000+', label: 'Residential Plots' },
+  { value: '11', label: 'Township Developments' },
+  { value: '3000+', label: 'Happy Families' },
+  { value: '20+', label: 'Years of Trust' },
+];
+
+const VALUES = [
+  {
+    icon: Leaf,
+    title: 'Sustainable Living',
+    desc: 'Neighborhoods designed around trees, airflow, and open greens — so each community breathes naturally.',
+  },
+  {
+    icon: Compass,
+    title: 'Future-Ready Planning',
+    desc: 'Wide roads, clear zoning, and practical amenities that create value today and confidence tomorrow.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Trust & Transparency',
+    desc: 'Legal clarity, ethical delivery, and open communication behind every plot we hand over.',
+  },
+];
+
+const MILESTONES = [
+  { year: '2006', title: 'The Beginning', desc: 'Meerut — where our journey in land development began.' },
+  { year: '2011', title: 'Saipuram', desc: 'Meerut — our first plotted colony.' },
+  { year: '2012', title: 'Defence Park', desc: 'Meerut' },
+  { year: '2014', title: 'Defence Garden', desc: 'Meerut' },
+  { year: '2016', title: 'Defence Kunj · Ganpati Enclave', desc: 'Meerut' },
+  { year: '2018', title: 'Basant Kunj', desc: 'Meerut' },
+  { year: '2019', title: 'Gayatri Enclave', desc: 'Meerut' },
+  { year: '2021', title: 'Defence Garden Phase 1', desc: 'Shamli' },
+  { year: '2022', title: 'Defence Garden Phase 2 · Defence Garden Budhana', desc: 'Shamli & Budhana' },
+  { year: '2024', title: 'River Green', desc: 'Shamli — our flagship township.' },
+];
+
+const STORY_WORDS =
+  'Our story began in Meerut with a quiet conviction — that land, carefully shaped, becomes a legacy.'.split(' ');
+
+const About = () => {
   const navigate = useNavigate();
-  const [showStory, setShowStory] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 768px)');
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  const reduce = reduceMotion || isMobile;
 
   return (
-    <div className="bg-[#FAF9F6] text-[#1A1A1A] overflow-x-hidden">
+    <SmoothScroll>
+      <div className="overflow-x-hidden bg-[#0b0906]">
+        <Hero navigate={navigate} reduce={reduce} />
+        <Story reduce={reduce} />
+        <Founder reduce={reduce} />
+        <Journey />
+        <Values />
+        <ClosingCta navigate={navigate} />
+      </div>
+    </SmoothScroll>
+  );
+};
 
-      {/* STORY MODAL */}
-      <AnimatePresence>
-        {showStory && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 bg-black/60 backdrop-blur-sm"
-          >
-            <motion.div
-              initial={{ scale: 0.9, y: 20, opacity: 0 }}
-              animate={{ scale: 1, y: 0, opacity: 1 }}
-              exit={{ scale: 0.9, y: 20, opacity: 0 }}
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="relative w-full max-w-5xl bg-white rounded-[2rem] overflow-hidden shadow-2xl flex flex-col md:flex-row max-h-[90vh]"
-            >
-              {/* Close Button */}
-              <button
-                onClick={() => setShowStory(false)}
-                className="absolute top-6 right-6 z-50 p-2 bg-black/10 hover:bg-black/20 rounded-full transition-colors group"
+/* --------------------------------- HERO --------------------------------- */
+
+const Hero = ({ navigate, reduce }) => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start start', 'end start'],
+  });
+
+  const mediaY = useTransform(scrollYProgress, [0, 1], ['0%', '10%']);
+  const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '20%']);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.1]);
+
+  return (
+    <section ref={ref} className="relative min-h-[100svh] overflow-hidden bg-[#0b0906] text-white">
+      <motion.div style={reduce ? undefined : { y: mediaY }} className="absolute inset-0 will-change-transform">
+        <video
+          src={newHomeVideo}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          className="h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.55)_0%,rgba(0,0,0,0.35)_40%,rgba(11,9,6,0.92)_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(208,173,107,0.22)_0%,transparent_55%)]" />
+      </motion.div>
+
+      <motion.div
+        style={reduce ? undefined : { y: contentY, opacity: contentOpacity }}
+        className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-7xl flex-col justify-end px-6 pb-20 pt-32 md:px-10 will-change-transform"
+      >
+        <motion.span
+          initial={{ opacity: 0, x: -12 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.7, delay: 0.15, ease: EASE }}
+          className="mb-8 inline-flex w-fit items-center gap-2 rounded-full border border-[#d0ad6b]/30 bg-[#d0ad6b]/10 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.32em] text-[#e8d08e] backdrop-blur-sm"
+        >
+          <Sparkles size={12} /> A Story of Land & Legacy
+        </motion.span>
+
+        <div className="mb-10">
+          <h1 className="font-serif tracking-[-0.025em] leading-[0.95]" style={{ fontSize: 'clamp(44px, 7.5vw, 120px)' }}>
+            <span className="block overflow-hidden">
+              <motion.span
+                initial={{ y: '110%' }}
+                animate={{ y: 0 }}
+                transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+                className="block text-white"
               >
-                <X size={24} className="text-gray-800 group-hover:scale-110 transition-transform" />
-              </button>
+                Designed for
+              </motion.span>
+            </span>
+            <span className="block overflow-hidden">
+              <motion.span
+                initial={{ y: '110%' }}
+                animate={{ y: 0 }}
+                transition={{ duration: 1, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+                className="block italic bg-gradient-to-r from-[#e8d08e] via-[#d0ad6b] to-[#b48b48] bg-clip-text text-transparent pb-2"
+              >
+                legacy living.
+              </motion.span>
+            </span>
+          </h1>
 
-              {/* Image Side */}
-              <div className="md:w-1/2 h-64 md:h-auto overflow-hidden">
-                <img
-                  src={r2}
-                  alt="Our Vision"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-
-              {/* Content Side */}
-              <div className="md:w-1/2 p-8 md:p-12 overflow-y-auto">
-                <span className="text-xs uppercase tracking-[0.4em] text-[#C5A059] mb-4 block">Our Journey</span>
-                <h2 className="text-3xl md:text-4xl font-serif mb-6 leading-tight">A Legacy of Vision and Integrity</h2>
-                <div className="space-y-6 text-gray-600 text-lg leading-relaxed">
-                  <p>
-                    Our story began with a simple yet profound realization: that a home is more than just a structure; it's the foundation of a life well-lived. In the bustling heart of Meerut, amidst the rapid growth of the city, we saw a need for spaces that offer both luxury and a deep connection to nature.
-                  </p>
-                  <p>
-                    The River Green was born from this vision. We didn't just want to build plots; we wanted to curate environments. From the initial blueprint to the final blade of grass in our parks, every detail has been meticulously planned to foster community, sustainability, and timeless elegance.
-                  </p>
-                  <p>
-                    Today, we continue to push boundaries, blending traditional values with modern innovation to create townships that aren't just lived in, but loved for generations.
-                  </p>
-                </div>
-                <div className="mt-10 pt-8 border-t border-gray-100 flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full overflow-hidden bg-gray-100">
-                    <img src={r3} alt="Founder" className="w-full h-full object-cover" />
-                  </div>
-                  <div>
-                    <p className="font-serif text-lg leading-none">Prashant Yadav</p>
-                    <p className="text-xs uppercase tracking-widest text-[#C5A059] mt-1">Founding Visionary</p>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* SECTION 1: THE CINEMATIC HERO */}
-      <section className="relative min-h-[85vh] lg:h-screen flex flex-col lg:flex-row items-center justify-center overflow-hidden bg-[#FAF9F6] pt-24 lg:pt-32">
-        {/* Content Left */}
-        <div className="flex-1 flex flex-col justify-center items-center lg:items-start px-6 lg:pl-32 py-20 lg:py-0 z-10 text-center lg:text-left">
           <motion.div
-            initial={{ opacity: 0, y: 100 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <span className="text-xs uppercase tracking-[0.6em] mb-6 block text-[#C5A059]">THE RIVER GREEN</span>
-            <h1 className="text-[12vw] md:text-[8vw] font-serif leading-[0.9] tracking-tighter">
-              Luxury Plot Living.<br />
-              <span className="font-light opacity-80"></span>
-            </h1>
-          </motion.div>
+            initial={{ opacity: 0, scaleX: 0 }}
+            animate={{ opacity: 1, scaleX: 1 }}
+            transition={{ duration: 1, delay: 0.5, ease: EASE }}
+            style={{ transformOrigin: 'left' }}
+            className="mt-7 h-[1px] w-full max-w-2xl bg-gradient-to-r from-[#d0ad6b] via-white/15 to-transparent"
+          />
         </div>
 
-        {/* Video Right (Refined & Balanced) */}
         <motion.div
-          initial={{ opacity: 0, x: 50, scale: 0.9 }}
-          animate={{ opacity: 1, x: 0, scale: 1 }}
-          transition={{ duration: 1.5, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="flex-1 w-full lg:h-full flex items-center justify-center p-6 lg:p-12 xl:p-20"
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.85, delay: 0.45, ease: EASE }}
+          className="flex flex-col gap-6 border-t border-white/10 pt-8 md:flex-row md:items-center md:justify-between md:gap-12"
         >
-          <div className="relative w-full h-[50vh] lg:h-[70vh] max-w-3xl rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white/20">
-            <img
-              src={r0Image}
-              alt="Architecture Concept"
-              className="w-full h-full object-cover"
-              loading="eager"
-            />
-            {/* Subtle overlay */}
-            <div className="absolute inset-0 bg-black/5 pointer-events-none" />
+          <p className="max-w-md text-[13px] leading-relaxed text-white/65 md:text-[15px]">
+            Since 2006, we have shaped land into communities families call their own — starting in Meerut, now eleven colonies across Meerut, Budhana, and Shamli.
+          </p>
+
+          <div className="flex flex-shrink-0 flex-col gap-3 sm:flex-row">
+            <button
+              type="button"
+              onClick={() => navigate('/ourproject')}
+              className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#d0ad6b] px-7 py-4 text-[11px] font-bold uppercase tracking-[0.24em] text-black transition-all hover:bg-white active:scale-[0.97]"
+            >
+              Explore Projects
+              <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/contact')}
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/[0.04] px-7 py-4 text-[11px] font-bold uppercase tracking-[0.24em] text-white transition-all hover:bg-white/10 active:scale-[0.97]"
+            >
+              Talk to Team
+            </button>
           </div>
         </motion.div>
-      </section>
+      </motion.div>
 
-      {/* SECTION 2: THE SPLIT REVEAL */}
-      <section className="py-12 md:py-20 px-6 md:px-20 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-        <div className="lg:col-span-7 overflow-hidden rounded-3xl h-[50vh] lg:h-[70vh] relative group">
-          <motion.div whileInView={{ scale: [1.2, 1] }} transition={{ duration: 1.5 }} className="w-full h-full">
-            <img src={r1} className="w-full h-full object-cover transition-all duration-1000" alt="Story" loading="lazy" decoding="async" />
-          </motion.div>
-          <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-all duration-700" />
-        </div>
-        <div className="lg:col-span-5 space-y-8">
-          <motion.h2 initial={{ opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }} className="text-4xl md:text-5xl font-serif leading-tight">A Journey From <br /> Vision to Community.</motion.h2>
-          <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ delay: 0.3 }} className="text-gray-500 text-lg leading-relaxed">
-            Our journey began in the heart of Meerut, driven by a vision to create thoughtfully planned townships. Today, The River Green stands as a symbol of trust, modern development, and spaces where families can build their dreams.
-          </motion.p>
-          <motion.button
-            onClick={() => setShowStory(true)}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="px-8 py-4 bg-[#1A1A1A] text-white rounded-full text-sm uppercase tracking-widest font-medium"
-          >
-            Read Our Story
-          </motion.button>
-        </div>
-      </section>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.2, duration: 0.8 }}
+        className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-[10px] uppercase tracking-[0.35em] text-white/50"
+      >
+        <span>Scroll</span>
+        <motion.span
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+          className="h-8 w-px bg-gradient-to-b from-[#d0ad6b] to-transparent"
+        />
+      </motion.div>
+    </section>
+  );
+};
 
-      {/* SECTION 3: THE NUMBERS */}
-      <section className="py-12 md:py-16 bg-white border-y border-black/5">
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-2 md:flex md:flex-wrap justify-between gap-8 md:gap-12">
-          {[
-            { label: "Residential Plots ", val: "500+" },
-            { label: "Township Developments", val: "10+" },
-            { label: "Happy Families", val: "700+" },
-            { label: "Years of Trust", val: "3+" }
-          ].map((item, i) => (
-            <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }} className="text-center">
-              <h3 className="text-4xl md:text-6xl font-serif mb-2 text-[#C5A059]">{item.val}</h3>
-              <p className="text-[10px] md:text-xs uppercase tracking-[0.2em] md:tracking-[0.3em] text-gray-400">{item.label}</p>
-            </motion.div>
-          ))}
-        </div>
-      </section>
+/* ----------------------------- STORY + STATS ----------------------------- */
 
-      {/* SECTION 4: CINEMATIC PORTFOLIO VIDEO */}
-      <section className="py-12 md:py-20 px-6 bg-[#FAF9F6] relative z-0 overflow-hidden">
-        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-12 w-full">
-          {/* Content Left */}
-          <div className="lg:w-1/2 text-center lg:text-left mb-8 lg:mb-0">
-            <h2 className="text-4xl md:text-7xl font-serif uppercase tracking-tighter mb-6 leading-tight">
-              OUR<br />
-              <span className="italic text-[#C5A059]">DEVELOPMENTS </span>
-            </h2>
-            <div className="w-20 h-1 bg-[#C5A059] mb-8 mx-auto lg:mx-0"></div>
-            <p className="text-gray-500 text-lg max-w-md mx-auto lg:mx-0 leading-relaxed mb-8">
-              Each project reflects our commitment to quality, smart planning, and creating communities designed for modern living.
-            </p>
-            <p className="text-[#C5A059] text-sm uppercase tracking-[0.3em] font-medium">Explore Projects</p>
-          </div>
+const Story = ({ reduce }) => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start 0.85', 'end 0.35'],
+  });
+  const { scrollYProgress: imgProgress } = useScroll({
+    target: ref,
+    offset: ['start end', 'end start'],
+  });
+  const imgY = useTransform(imgProgress, [0, 1], ['-8%', '8%']);
 
-          {/* Video Right */}
-          <div className="lg:w-1/2 w-full flex justify-center lg:justify-end items-center">
-            <div className="relative w-full max-w-2xl aspect-video rounded-3xl overflow-hidden shadow-2xl border-[5px] md:border-[10px] border-white ring-1 ring-black/5">
-              <LazyVideo
-                src={newHomeVideo}
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-black/10 pointer-events-none" />
+  return (
+    <section ref={ref} className="relative overflow-hidden bg-[#f4f1eb] px-6 py-24 text-[#17120f] md:px-10 md:py-32">
+      {/* Watermark */}
+      <div className="pointer-events-none absolute right-[-4%] top-10 select-none">
+        <span className="font-serif italic text-[#d0ad6b]/10 leading-none" style={{ fontSize: 'clamp(120px, 20vw, 320px)' }}>
+          Story
+        </span>
+      </div>
+
+      <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+        {/* Parallax image */}
+        <motion.div style={reduce ? undefined : { y: imgY }} className="relative will-change-transform">
+          <div className="relative overflow-hidden rounded-[28px] border border-black/8 shadow-[0_22px_60px_rgba(0,0,0,0.12)]">
+            <img src={r2} alt="River Green beginnings" className="h-[420px] w-full object-cover md:h-[540px]" loading="lazy" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+            <div className="absolute bottom-6 left-6 right-6">
+              <p className="font-serif text-2xl italic leading-tight text-white md:text-3xl">
+                "A quiet mission in Meerut, 2006."
+              </p>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* SECTION 5: PHILOSOPHY */}
-      <section className="py-12 md:py-16 px-6 max-w-4xl mx-auto space-y-12 md:space-y-20">
-        {[
-          { title: "Sustainable Living", desc: "We believe modern living should respect nature. Our townships are designed with green spaces, eco-friendly planning, and infrastructure that supports a healthier environment." },
-          { title: "Timeless Planning", desc: "Great communities never go out of style. Our developments are thoughtfully planned to offer lasting value, functional design, and a lifestyle that stands the test of time." },
-          { title: "Trust & Transparency", desc: "At The River Green, every project is built on honesty, legal clarity, and complete transparency — ensuring confidence and peace of mind for every buyer." }
-        ].map((item, i) => (
-          <motion.div key={i} initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ margin: "-100px" }} className="border-l-2 border-[#C5A059] pl-6 md:pl-10">
-            <span className="text-[#C5A059] font-mono text-sm mb-4 block">0{i + 1} / 03</span>
-            <h3 className="text-3xl md:text-5xl font-serif mb-6">{item.title}</h3>
-            <p className="text-lg md:text-xl text-gray-500 leading-relaxed">{item.desc}</p>
+          <motion.div
+            initial={{ opacity: 0, y: 30, rotate: -2 }}
+            whileInView={{ opacity: 1, y: 0, rotate: -2 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.8, ease: EASE }}
+            className="absolute -right-3 -top-5 rounded-2xl border border-[#d0ad6b]/30 bg-[#17120f] px-5 py-4 text-white shadow-[0_20px_50px_rgba(0,0,0,0.5)] md:-right-8"
+          >
+            <p className="font-serif text-3xl text-[#e8d08e]">2006</p>
+            <p className="mt-1 text-[9px] uppercase tracking-[0.3em] text-white/50">Meerut Roots</p>
           </motion.div>
-        ))}
-      </section>
+        </motion.div>
 
-      {/* SECTION 6: THE EDITORIAL TEAM COLLAGE */}
-      <section className="py-12 md:py-24 px-6 bg-white overflow-hidden">
-        <div className="max-w-5xl mx-auto flex flex-col items-center">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-5xl font-serif leading-tight mb-4">The Vision Behind The River Green</h2>
-            <p className="text-gray-400 text-[10px] md:text-xs uppercase tracking-widest">Meet the team dedicated to building thoughtfully planned communities and delivering exceptional living experiences.</p>
+        {/* Text + stats */}
+        <div>
+          <motion.span
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.6 }}
+            className="mb-6 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.35em] text-[#b48b48]"
+          >
+            <span className="h-[1px] w-6 bg-[#b48b48]" /> Our Story
+          </motion.span>
+
+          <h2 className="font-serif leading-[1.08] text-[#17120f]" style={{ fontSize: 'clamp(28px, 3.8vw, 54px)' }}>
+            {STORY_WORDS.map((word, i) => {
+              const start = i / STORY_WORDS.length;
+              return (
+                <Word key={i} progress={scrollYProgress} range={[start, start + 1 / STORY_WORDS.length]}>
+                  {word}
+                </Word>
+              );
+            })}
+          </h2>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.8, delay: 0.2, ease: EASE }}
+            className="mt-7 max-w-xl text-[15px] leading-relaxed text-[#5c534b] md:text-base"
+          >
+            What started as a single layout in Meerut became a philosophy — plan with patience, build infrastructure first, leave the ground better than we found it. Today that philosophy shapes townships across Meerut, Budhana, and Shamli.
+          </motion.p>
+
+          <div className="mt-10 grid grid-cols-2 gap-3 border-y border-[#b48b48]/25 py-6 md:grid-cols-4 md:gap-4">
+            {STATS.map((stat, i) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ delay: i * 0.08, duration: 0.6 }}
+              >
+                <AnimatedCounter value={stat.value} />
+                <p className="mt-1 text-[9px] uppercase tracking-[0.22em] text-[#8a7a6a]">{stat.label}</p>
+              </motion.div>
+            ))}
           </div>
 
-          {/* Desktop/Tablet Collage Layout */}
-          <div className="hidden md:flex relative w-full h-[600px] items-center justify-center mt-12">
-            <svg className="absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <motion.path
-                d="M400 300 L150 150" stroke="#C5A059" strokeWidth="1" strokeDasharray="5,5" opacity="0.2"
-                initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} transition={{ duration: 1.5, delay: 0.5 }}
-              />
-              <motion.path
-                d="M400 300 L650 180" stroke="#C5A059" strokeWidth="1" strokeDasharray="5,5" opacity="0.2"
-                initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} transition={{ duration: 1.5, delay: 0.7 }}
-              />
-              <motion.path
-                d="M400 300 L250 450" stroke="#C5A059" strokeWidth="1" strokeDasharray="5,5" opacity="0.2"
-                initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} transition={{ duration: 1.5, delay: 0.9 }}
-              />
-              <motion.path
-                d="M400 300 L650 480" stroke="#C5A059" strokeWidth="1" strokeDasharray="5,5" opacity="0.2"
-                initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} transition={{ duration: 1.5, delay: 1.1 }}
-              />
-            </svg>
-
-            <motion.div initial={{ scale: 0, opacity: 0 }} whileInView={{ scale: 1, opacity: 1 }} className="absolute z-30 w-28 h-28 rounded-full border border-[#C5A059]/30 bg-white/90 backdrop-blur-md flex items-center justify-center shadow-xl">
-              <div className="text-center">
-                <span className="text-[10px] uppercase tracking-[0.2em] text-[#C5A059] block">OUR </span>
-                <span className="text-lg font-serif italic">EXPERTS</span>
-              </div>
-            </motion.div>
-
-            <div className="absolute top-0 left-10 z-20"><TeamCollageItem img="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d" name="Prashant Yadav" role="Founder" width="w-52" height="h-64" /></div>
-            <div className="absolute top-10 right-10 z-10"><TeamCollageItem img="https://images.unsplash.com/photo-1494790108377-be9c29b29330" name="Sarah Jenkins" role="Lead Designer" width="w-44" height="h-56" /></div>
-            <div className="absolute bottom-0 left-24 z-10"><TeamCollageItem img="https://images.unsplash.com/photo-1500648767791-00dcc994a43e" name="David Chen" role="Engineering" width="w-40" height="h-48" /></div>
-            <div className="absolute bottom-12 right-20 z-0"><TeamCollageItem img="https://images.unsplash.com/photo-1517841905240-472988babdf9" name="Jimmy" role="Happiness Officer" width="w-32" height="h-40" /></div>
-          </div>
-
-          {/* Mobile Collage Layout (Vertical Grid/Stack) */}
-          <div className="md:hidden grid grid-cols-2 gap-4 w-full px-4">
-            <TeamCollageItem img="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d" name="Prashant Yadav" role="Founder" width="w-full" height="h-48" />
-            <TeamCollageItem img="https://images.unsplash.com/photo-1494790108377-be9c29b29330" name="Sarah Jenkins" role="Lead Designer" width="w-full" height="h-40" />
-            <TeamCollageItem img="https://images.unsplash.com/photo-1500648767791-00dcc994a43e" name="David Chen" role="Engineering" width="w-full" height="h-32" />
-            <TeamCollageItem img="https://images.unsplash.com/photo-1517841905240-472988babdf9" name="Jimmy" role="Happiness Officer" width="w-full" height="h-32" />
-          </div>
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="mt-8 flex items-center gap-4"
+          >
+            <MapPin size={16} className="text-[#b48b48]" />
+            <p className="text-[11px] uppercase tracking-[0.28em] text-[#8a7a6a]">
+              Meerut · Budhana · Shamli · Since 2006
+            </p>
+          </motion.div>
         </div>
-      </section>
+      </div>
+    </section>
+  );
+};
 
-      {/* SECTION 7: CALL TO ACTION (FOOTER) */}
-      <footer className="min-h-[50vh] md:h-screen bg-[#F5F5F7] flex flex-col items-center justify-center text-center px-6 py-20 relative overflow-hidden">
-        <motion.div whileInView={{ scale: [0.8, 1], opacity: [0, 1] }} transition={{ duration: 1 }}>
-          <h2 className="text-[12vw] font-serif leading-none tracking-tighter mb-10">Find Your Perfect Plot</h2>
-          <div className="flex flex-wrap justify-center gap-4 md:gap-6">
-            <MagneticButton text="Book a Site Visit" onClick={() => navigate('/contact')} />
-            <MagneticButton text="Contact Our Team" light onClick={() => navigate('/contact')} />
+const Word = ({ progress, range, children }) => {
+  const opacity = useTransform(progress, range, [0.18, 1]);
+  return (
+    <motion.span style={{ opacity }} className="mr-[0.25em] inline-block">
+      {children}
+    </motion.span>
+  );
+};
+
+/* -------------------------------- FOUNDER -------------------------------- */
+
+const Founder = ({ reduce }) => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start end', 'end start'],
+  });
+  const portraitY = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
+
+  return (
+    <section ref={ref} className="relative overflow-hidden bg-[#0b0906] px-6 py-24 text-white md:px-10 md:py-32">
+      {/* Watermark */}
+      <div className="pointer-events-none absolute right-[-4%] top-12 select-none">
+        <span className="font-serif italic text-white/[0.035] leading-none whitespace-nowrap" style={{ fontSize: 'clamp(120px, 22vw, 360px)' }}>
+          Founder
+        </span>
+      </div>
+
+      <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+        {/* Portrait */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-100px' }}
+          transition={{ duration: 1, ease: EASE }}
+          className="relative"
+        >
+          <div className="absolute -top-3 -left-3 hidden h-full w-full rounded-[28px] border border-[#d0ad6b]/30 md:block pointer-events-none" />
+
+          <motion.div
+            style={reduce ? undefined : { y: portraitY }}
+            className="relative overflow-hidden rounded-[28px] border border-[#d0ad6b]/20 bg-[#17120f] will-change-transform"
+          >
+            <img src={r3} alt="Kuldeep Tomar, Owner of River Green" className="h-[440px] w-full object-cover md:h-[540px]" loading="lazy" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0b0906] via-[#0b0906]/30 to-transparent" />
+            <div className="absolute bottom-5 left-5 right-5">
+              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#e8d08e]">River Green</p>
+              <p className="mt-1 font-serif text-3xl text-white md:text-4xl">Kuldeep Tomar</p>
+              <p className="mt-1 text-[12px] tracking-wide text-white/55">Owner &amp; Managing Director · Since 2006</p>
+            </div>
+          </motion.div>
+        </motion.div>
+
+        {/* Quote + bio */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-100px' }}
+          transition={{ duration: 0.9, ease: EASE }}
+        >
+          <span className="mb-5 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.35em] text-[#d0ad6b]">
+            <span className="h-[1px] w-6 bg-[#d0ad6b]" /> Founder's Note
+          </span>
+
+          <div className="relative">
+            <Quote size={48} className="absolute -top-2 -left-2 text-[#d0ad6b]/15" strokeWidth={1.5} />
+            <h2 className="relative pl-8 font-serif italic leading-[1.1] text-white" style={{ fontSize: 'clamp(26px, 3.6vw, 50px)' }}>
+              Land is patient. The right plan, given decades, becomes a quiet inheritance for an entire family.
+            </h2>
+          </div>
+
+          <p className="mt-8 max-w-xl text-sm leading-relaxed text-white/60 md:text-[15px]">
+            For two decades, Kuldeep has shaped plotted townships across Western UP with one simple thesis: roads first, parks first, titles first — sales come later. That order is what our residents have learned to trust.
+          </p>
+
+          <div className="mt-10 flex items-center gap-4">
+            <span className="font-serif text-2xl italic text-[#e8d08e]">— Kuldeep Tomar</span>
+            <span className="h-[1px] flex-1 bg-gradient-to-r from-[#d0ad6b]/40 via-white/10 to-transparent" />
           </div>
         </motion.div>
-      </footer>
-    </div>
+      </div>
+    </section>
   );
 };
 
-// --- Sub-Components ---
-const TeamCollageItem = ({ img, name, role, width, height }) => (
-  <motion.div
-    whileHover={{ y: -15, scale: 1.05 }}
-    className={`${width} ${height} relative overflow-hidden rounded-xl shadow-xl group bg-gray-100 flex-shrink-0`}
-  >
-    <img src={img} className="w-full h-full object-cover transition-all duration-700" alt={name} loading="lazy" decoding="async" />
-    <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/80 to-transparent text-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-500">
-      <p className="text-sm font-serif">{name}</p>
-      <p className="text-[10px] uppercase tracking-tighter text-[#C5A059]">{role}</p>
+/* -------------------------------- JOURNEY -------------------------------- */
+
+const Journey = () => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start 0.8', 'end 0.6'],
+  });
+  const lineScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
+
+  return (
+    <section ref={ref} className="relative overflow-hidden bg-[#0b0906] px-6 py-24 text-white md:px-10 md:py-32">
+      {/* Watermark */}
+      <div className="pointer-events-none absolute left-[-4%] top-8 select-none">
+        <span className="font-serif italic text-white/[0.04] leading-none" style={{ fontSize: 'clamp(120px, 22vw, 360px)' }}>
+          Journey
+        </span>
+      </div>
+
+      <div className="relative mx-auto max-w-5xl">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-100px' }}
+          transition={{ duration: 0.9, ease: EASE }}
+          className="mb-16 text-center md:mb-20"
+        >
+          <span className="mb-4 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.35em] text-[#d0ad6b]">
+            <span className="h-[1px] w-6 bg-[#d0ad6b]" /> The Journey <span className="h-[1px] w-6 bg-[#d0ad6b]" />
+          </span>
+          <h2 className="font-serif leading-[1.04]" style={{ fontSize: 'clamp(32px, 5vw, 68px)' }}>
+            Two decades, <span className="italic text-[#e8d08e]">one long view</span>.
+          </h2>
+        </motion.div>
+
+        <div className="relative">
+          {/* Spine */}
+          <div className="absolute bottom-0 left-6 top-0 w-px bg-white/10 md:left-1/2 md:-translate-x-1/2" />
+          <motion.div
+            style={{ scaleY: lineScale, transformOrigin: 'top' }}
+            className="absolute bottom-0 left-6 top-0 w-px bg-gradient-to-b from-[#d0ad6b] via-[#e8d08e] to-[#b48b48] md:left-1/2 md:-translate-x-1/2"
+          />
+
+          <div className="space-y-14 md:space-y-20">
+            {MILESTONES.map((item, i) => (
+              <MilestoneRow key={item.year} item={item} index={i} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const MilestoneRow = ({ item, index }) => {
+  const isEven = index % 2 === 0;
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-100px' }}
+      transition={{ duration: 0.8, ease: EASE }}
+      className="relative grid grid-cols-1 items-center gap-2 pl-16 md:grid-cols-2 md:gap-16 md:pl-0"
+    >
+      {/* Node dot */}
+      <div className="absolute left-6 top-3 z-10 h-4 w-4 -translate-x-1/2 rounded-full border-2 border-[#d0ad6b] bg-[#0b0906] md:left-1/2 md:top-1/2 md:-translate-y-1/2">
+        <div className="absolute inset-1 rounded-full bg-[#e8d08e]" />
+      </div>
+
+      {/* Year */}
+      <div className={`${isEven ? 'md:order-1 md:pr-8 md:text-right' : 'md:order-2 md:pl-8'}`}>
+        <p className="font-serif text-5xl leading-none text-[#e8d08e] md:text-6xl">{item.year}</p>
+      </div>
+
+      {/* Text */}
+      <div className={`${isEven ? 'md:order-2 md:pl-8' : 'md:order-1 md:pr-8 md:text-right'}`}>
+        <h3 className="font-serif text-xl text-white md:text-2xl">{item.title}</h3>
+        <p className="mt-2 text-sm leading-relaxed text-white/55 md:text-[15px]">{item.desc}</p>
+      </div>
+    </motion.div>
+  );
+};
+
+/* -------------------------------- VALUES --------------------------------- */
+
+const Values = () => (
+  <section className="relative overflow-hidden bg-[#0b0906] px-6 py-24 text-white md:px-10 md:py-32">
+    {/* Watermark */}
+    <div className="pointer-events-none absolute right-[-4%] top-10 select-none">
+      <span className="font-serif italic text-white/[0.04] leading-none" style={{ fontSize: 'clamp(120px, 22vw, 360px)' }}>
+        Values
+      </span>
     </div>
-  </motion.div>
+
+    <div className="relative mx-auto max-w-7xl">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-100px' }}
+        transition={{ duration: 0.9, ease: EASE }}
+        className="mb-14 text-center md:mb-20"
+      >
+        <span className="mb-4 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.35em] text-[#d0ad6b]">
+          <span className="h-[1px] w-6 bg-[#d0ad6b]" /> What Guides Us <span className="h-[1px] w-6 bg-[#d0ad6b]" />
+        </span>
+        <h2 className="font-serif leading-[1.04]" style={{ fontSize: 'clamp(32px, 5vw, 68px)' }}>
+          Three guiding <span className="italic bg-gradient-to-r from-[#e8d08e] via-[#d0ad6b] to-[#b48b48] bg-clip-text text-transparent">principles</span>.
+        </h2>
+      </motion.div>
+
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
+        {VALUES.map((item, i) => (
+          <motion.article
+            key={item.title}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.8, delay: i * 0.12, ease: EASE }}
+            whileHover={{ y: -6 }}
+            className="group relative overflow-hidden rounded-[24px] border border-white/8 bg-gradient-to-br from-[#13100a] to-[#0d0b08] p-8 transition-colors duration-500 hover:border-[#d0ad6b]/40 md:p-10"
+          >
+            <div className="absolute -top-px left-8 right-8 h-[1px] bg-gradient-to-r from-transparent via-[#d0ad6b]/60 to-transparent" />
+            <span className="pointer-events-none absolute -bottom-4 right-2 font-serif italic text-[80px] leading-none text-[#d0ad6b]/8">
+              0{i + 1}
+            </span>
+
+            <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#d0ad6b]/30 bg-[#d0ad6b]/15 text-[#e8d08e] transition-colors duration-500 group-hover:bg-[#d0ad6b] group-hover:text-black">
+              <item.icon size={24} strokeWidth={1.5} />
+            </div>
+            <h3 className="font-serif text-2xl text-white md:text-[26px]">{item.title}</h3>
+            <p className="mt-4 text-sm leading-relaxed text-white/55 md:text-[15px]">{item.desc}</p>
+          </motion.article>
+        ))}
+      </div>
+    </div>
+  </section>
 );
 
-const MagneticButton = ({ text, light = false, onClick }) => {
-  const btnRef = useRef(null);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const handleMouse = (e) => {
-    const { clientX, clientY } = e;
-    const { left, top, width, height } = btnRef.current.getBoundingClientRect();
-    const x = clientX - (left + width / 2);
-    const y = clientY - (top + height / 2);
-    setPosition({ x, y });
-  };
-  const reset = () => setPosition({ x: 0, y: 0 });
+/* ------------------------------ CLOSING CTA ------------------------------ */
+
+const ClosingCta = ({ navigate }) => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start end', 'end start'],
+  });
+  const bgY = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
+
   return (
-    <motion.button
-      ref={btnRef}
-      onMouseMove={handleMouse}
-      onMouseLeave={reset}
-      onClick={onClick}
-      animate={{ x: position.x, y: position.y }}
-      transition={{ type: "spring", stiffness: 150, damping: 15, mass: 0.1 }}
-      className={`px-12 py-5 rounded-full text-xs uppercase tracking-[0.3em] font-bold transition-colors ${light ? "border border-black text-black hover:bg-black hover:text-white" : "bg-black text-white hover:bg-[#C5A059]"}`}
-    >
-      {text}
-    </motion.button>
+    <section ref={ref} className="relative overflow-hidden px-6 py-28 md:px-10 md:py-40">
+      <motion.div style={{ y: bgY }} className="absolute inset-0 will-change-transform">
+        <img src={r4} alt="" className="h-full w-full object-cover" loading="lazy" />
+        <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(11,9,6,0.88)_10%,rgba(11,9,6,0.72)_55%,rgba(11,9,6,0.95)_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(208,173,107,0.18)_0%,transparent_55%)]" />
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-100px' }}
+        transition={{ duration: 1, ease: EASE }}
+        className="relative z-10 mx-auto max-w-4xl text-center text-white"
+      >
+        <span className="mb-5 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.35em] text-[#e8d08e]">
+          <span className="h-[1px] w-6 bg-[#d0ad6b]" /> Your Next Chapter <span className="h-[1px] w-6 bg-[#d0ad6b]" />
+        </span>
+
+        <h2 className="font-serif leading-[0.98] tracking-tight" style={{ fontSize: 'clamp(38px, 6vw, 96px)' }}>
+          Plan your next
+          <br />
+          <span className="italic bg-gradient-to-r from-[#e8d08e] via-[#d0ad6b] to-[#b48b48] bg-clip-text text-transparent">
+            address with us.
+          </span>
+        </h2>
+
+        <p className="mx-auto mt-7 max-w-2xl text-sm leading-relaxed text-white/70 md:text-[15px]">
+          Connect with our team to compare project options, schedule site visits, and choose a plot aligned with your long-term goals.
+        </p>
+
+        <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+          <button
+            type="button"
+            onClick={() => navigate('/contact')}
+            className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#d0ad6b] px-8 py-4 text-[11px] font-bold uppercase tracking-[0.24em] text-black transition-all hover:bg-white active:scale-[0.97]"
+          >
+            Book Site Visit
+            <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate('/ourproject')}
+            className="rounded-full border border-white/30 bg-white/[0.05] px-8 py-4 text-[11px] font-bold uppercase tracking-[0.24em] text-white transition-all hover:bg-white/15 active:scale-[0.97]"
+          >
+            Compare Projects
+          </button>
+        </div>
+
+        <div className="mt-10 flex flex-col items-center justify-center gap-4 text-sm text-[#e8d08e] sm:flex-row sm:gap-8">
+          <a href="tel:+919876543210" className="flex items-center gap-2 transition-colors hover:text-white">
+            <Phone size={14} /> +91 98765 43210
+          </a>
+          <span className="hidden h-4 w-px bg-white/20 sm:block" />
+          <a href="mailto:info@rivergreen.in" className="flex items-center gap-2 transition-colors hover:text-white">
+            <Mail size={14} /> info@rivergreen.in
+          </a>
+          <span className="hidden h-4 w-px bg-white/20 sm:block" />
+          <a
+            href="https://www.google.com/maps?q=VADHEH,+Shamli+Rd,+Shamli,+Mundetkalan,+Uttar+Pradesh+247776"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 transition-colors hover:text-white"
+          >
+            <MapPin size={14} /> VADHEH, Shamli
+          </a>
+        </div>
+      </motion.div>
+    </section>
   );
 };
 
-export default HighEndAboutUs;
+/* ------------------------------ COUNTER ------------------------------ */
+
+const AnimatedCounter = ({ value }) => {
+  const ref = useRef(null);
+  const [displayValue, setDisplayValue] = useState('0');
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const numeric = Number.parseInt(value.replace(/\D/g, ''), 10);
+    const suffix = value.replace(/[\d]/g, '');
+    const target = Number.isNaN(numeric) ? 0 : numeric;
+
+    let frame = 0;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        const start = performance.now();
+        const duration = 1700;
+        const tick = (time) => {
+          const p = Math.min((time - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          setDisplayValue(`${Math.round(target * eased)}${suffix}`);
+          if (p < 1) frame = requestAnimationFrame(tick);
+        };
+        frame = requestAnimationFrame(tick);
+        observer.disconnect();
+      },
+      { threshold: 0.45 }
+    );
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [value]);
+
+  return (
+    <p ref={ref} className="font-serif text-3xl text-[#b48b48] md:text-4xl">
+      {displayValue}
+    </p>
+  );
+};
+
+export default About;
